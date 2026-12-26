@@ -19,6 +19,7 @@ This is an executable finite-model reference, not a claim that the paper's gener
 ## Run
 
 ```bash
+python -m pip install -e .
 python -m unittest discover -s tests -v
 ```
 
