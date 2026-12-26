@@ -63,6 +63,30 @@ The implementation enumerates all non-empty subsets for subalgebras and all set 
 
 This is exact finite-model evidence for the claims about A, C and B. It is not a proof of the general Jónsson/subdirect-irreducibility arguments or of the later model-theoretic claim that C/theta is excluded from the pp expansion. Those remain separate proof obligations tracked in B4 and D4.
 
+
+## Section 2 — quotient obstruction (B4 implementation)
+
+The finite certificate is implemented in `src/artmat/section2_quotient_obstruction.py`. It builds the expansion (A_f) by adjoining the unary operation defined by the pp formula, restricts it to (C=A\\setminus\\{a_4\\}), verifies that \\(\\theta\\) is a congruence of this expanded subalgebra, and constructs (Q=C/\\theta).
+
+On (Q), the formula \\(\\varphi(x,y)\\equiv\\exists z(x+y=\\Diamond z)\\) is checked to be total and single-valued. At the zero class it returns the top class:
+```
+phi_Q([0], y)  =>  y = [1] = [a6]
+```
+The operation inherited from the expansion of (C) instead returns:
+```
+g_f^Q([0]) = [g_f^C(0)] = [f^A(0)] = [a3]
+```
+The two quotient classes are distinct because \\(a_3\\not\\mathrel{\\theta}1\\). Therefore, if (Q) were a subalgebra of some (D[L_F]) in the pp expansion, preservation of the existential-positive formula under subalgebras would force (g_f^D([0])=[1]), while restriction of the expanded operation to (Q) forces (g_f^D([0])=[a_3]). This is the contradiction in the paper's proof that (Q\\notin M), so (M) is not closed under homomorphic images.
+
+The test module `tests/test_section2_quotient_obstruction.py` checks:
+- \\(\\theta\\) is a congruence after adjoining (g_f) to (C);
+- (Q) has six elements;
+- \\(\\varphi\\) is total and single-valued on all of (Q);
+- at \\([0]\\), the pp value is \\([1]\\), while the induced operation value is \\([a_3]\\);
+- invalid pp-formula inputs fail closed.
+
+The finite code verifies the concrete witness and the contradiction's algebraic premises. The general preservation principle for existential-positive formulas is used as the mathematical inference in the paper; it is not claimed to have been independently machine-proved here. B4 remains unchecked in the roadmap until the repository's exact Python test suite is executed against the committed runtime, not only the isolated finite witness.
+
 ## Scope limitations
 
 This executable finite model is not a machine proof of the paper's general metatheorems. It does not yet prove Beth definability, general amalgamation, or general closure results. A general pp-formula evaluator and Lean 4 proof layer are separate roadmap items.
