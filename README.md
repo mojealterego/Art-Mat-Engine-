@@ -6,7 +6,7 @@ A research-grade mathematical engine. The initial implementation formalizes fini
 
 - Exact finite model of the Heyting algebras \(A_n = \mathcal P(\{0,\ldots,n-1\}) \cup \{1\}\), where the added top element is distinct from the full subset \(e=\{0,\ldots,n-1\}\).
 - Heyting implication and negation.
-- The total implicit operations \(f_{k,n}\), for \(n\ge 3\) and \(1\le k\le n-1\).
+- The Section 2 eight-element counterexample, including its pp-defined operation and congruence witness.\n- The total implicit operations \(f_{k,n}\), for \(n\ge 3\) and \(1\le k\le n-1\).
 - Exhaustive finite-model tests for lattice laws, the Heyting adjunction, operation values, and atom-count boundaries.
 
 This is an executable finite-model reference, not a claim that the paper's general metatheorems have been machine-proved.
