@@ -10,6 +10,7 @@ A research-grade mathematical engine for finite algebra, implicit operations and
 - The Section 2 eight-element counterexample, including its operation tables and pp-defined operation.
 - Exhaustive subalgebra, congruence and homomorphic-image enumeration for the Section 2 finite algebra.
 - Quotient construction with validated congruence kernels and explicit quotient projections.
+- A finite certificate for the Section 2 quotient obstruction, including the pp witness and the mismatch between the pp value and inherited operation value.
 
 ## Verification
 
@@ -24,6 +25,8 @@ python -m unittest discover -s tests -v
 
 The exhaustive finite algorithms are intended for small carriers. Congruence enumeration grows with the Bell numbers, while exact isomorphism canonicalization is factorial in carrier size.
 
+The quotient-obstruction certificate checks the concrete finite algebraic witness. The general preservation principle for existential-positive formulas remains a mathematical proof step and is not claimed as a machine-checked theorem.
+
 ## Mathematical convention
 
 For A_n, the special element TOP is strictly greater than every subset, including the full set e. Thus e < TOP; confusing these elements breaks the construction and the operation definitions.
@@ -34,4 +37,4 @@ Luca Carai, Miriam Kurtzhals, Tommaso Moraschini, *An Addendum to “The Theory 
 
 ## Status
 
-The finite Section 2 slice now includes exhaustive finite enumerations. It does not by itself prove the paper's general metatheorems or the model-theoretic quotient obstruction; those remain separate roadmap obligations.
+The Section 2 finite enumeration and quotient-obstruction certificate are implemented. The exact repository test suite still needs to run against the committed runtime before B4 can be marked complete. General Beth-companion metatheorems and Lean 4 proofs remain separate roadmap work.
