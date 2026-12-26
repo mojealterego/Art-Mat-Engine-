@@ -70,6 +70,10 @@ class Section3PpFormulaTests(unittest.TestCase):
         )
         self.assertEqual(
             psi_possible_outputs(algebra, 2, frozenset({"a", "b"})),
+            frozenset((TOP,)),
+        )
+        self.assertEqual(
+            psi_possible_outputs(algebra, 2, frozenset({"a"})),
             frozenset((algebra.e, TOP)),
         )
         self.assertEqual(
