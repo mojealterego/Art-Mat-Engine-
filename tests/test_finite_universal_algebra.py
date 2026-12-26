@@ -95,6 +95,29 @@ class FiniteUniversalAlgebraTests(unittest.TestCase):
         )
         self.assertEqual(sum(len(image.kernels) for image in algebra_images), 2)
 
+
+    def test_canonical_signature_is_invariant_under_renaming(self):
+        left = FiniteAlgebra(
+            (0, 1),
+            (
+                FiniteOperation("bottom", 0, lambda _args: 0),
+                FiniteOperation("top", 0, lambda _args: 1),
+                FiniteOperation("meet", 2, lambda args: min(args)),
+            ),
+        )
+        right = FiniteAlgebra(
+            ("zero", "unit"),
+            (
+                FiniteOperation("bottom", 0, lambda _args: "zero"),
+                FiniteOperation("top", 0, lambda _args: "unit"),
+                FiniteOperation(
+                    "meet", 2,
+                    lambda args: "zero" if "zero" in args else "unit",
+                ),
+            ),
+        )
+        self.assertEqual(left.canonical_signature(), right.canonical_signature())
+
     def test_invalid_operation_signatures_and_quotients_fail_closed(self):
         with self.assertRaises(ValueError):
             FiniteAlgebra((0, 1), (FiniteOperation("bad", 1, lambda _args: 2),))
