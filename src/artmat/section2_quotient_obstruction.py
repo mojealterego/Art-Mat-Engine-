@@ -11,6 +11,7 @@ from dataclasses import dataclass
 from .finite_universal_algebra import Block, FiniteAlgebra, FiniteOperation, QuotientResult
 from .section2_counterexample import (
     A1,
+    A2,
     A3,
     A5,
     A6,
@@ -99,7 +100,7 @@ def build_section2_quotient_obstruction(
     theta = (
         frozenset((ZERO,)),
         frozenset((A1,)),
-        frozenset((2,)),
+        frozenset((A2,)),
         frozenset((A3,)),
         frozenset((A5,)),
         frozenset((A6, ONE)),
