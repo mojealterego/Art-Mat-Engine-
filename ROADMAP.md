@@ -20,7 +20,7 @@
 
 ## Track C — Section 3 Beth-companion results
 
-- [ ] C1. Encode pp formulas phi(k,n) and validate the paper's characterization on A_n.
+- [x] C1. Encode pp formulas phi(k,n) and validate the paper's characterization on A_n.
 - [ ] C2. Represent expanded algebras B_n and language extension L_Fn.
 - [ ] C3. Implement finite congruence-preservation and extension-witness checks.
 - [ ] C4. Implement finite embedding/amalgamation witnesses and automorphism arguments.
