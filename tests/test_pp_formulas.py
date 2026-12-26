@@ -97,10 +97,9 @@ class Section3PpFormulaTests(unittest.TestCase):
             enumerate_psi_outputs_exhaustive(algebra, 1, frozenset(), max_assignments=0)
         with self.assertRaises(ValueError):
             build_phi_witness(algebra, 1, frozenset(), frozenset())
+        small_algebra = FiniteHeytingAlgebra(("a", "b"))
         with self.assertRaises(ValueError):
-            FiniteHeytingAlgebra(("a", "b")).elements and phi_formula_outputs(
-                FiniteHeytingAlgebra(("a", "b")), 1, frozenset()
-            )
+            phi_formula_outputs(small_algebra, 1, small_algebra.bottom)
 
     def test_d_term_and_boundary_outputs(self):
         algebra = FiniteHeytingAlgebra(("a", "b", "c"))
