@@ -69,6 +69,11 @@ class Section2Counterexample:
         if any(not isinstance(value, int) or value not in ELEMENTS for value in values):
             raise ValueError("Argument is not in the eight-element chain")
 
+    def implicit_operation(self, value: int) -> int:
+        """Evaluate the total operation defined by the paper's pp formula on A."""
+        self._check(value)
+        return A3 if value == ZERO else A1
+
     def as_finite_algebra(self) -> FiniteAlgebra:
         """Expose A as a complete finite signature for generic UA algorithms."""
         return FiniteAlgebra(
