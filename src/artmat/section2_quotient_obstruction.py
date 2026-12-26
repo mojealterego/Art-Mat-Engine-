@@ -56,6 +56,14 @@ class Section2QuotientObstruction:
             raise AssertionError("The quotient collapsed its bounded endpoints")
         if self.diamond_witness_class != self.top_class:
             raise AssertionError("The claimed pp witness does not represent top")
+        witness_left = self.quotient_result.algebra.apply(
+            "plus", self.zero_class, self.top_class
+        )
+        witness_right = self.quotient_result.algebra.apply(
+            "diamond", self.diamond_witness_class
+        )
+        if witness_left != witness_right or witness_left != self.pp_defined_output:
+            raise AssertionError("The stored existential witness does not satisfy phi")
         if self.pp_outputs_at_zero != frozenset({self.pp_defined_output}):
             raise AssertionError("The pp formula is not single-valued at quotient zero")
         if self.pp_defined_output != self.top_class:
