@@ -12,9 +12,9 @@
 
 ## Track B — Section 2 counterexample
 
-- [ ] B1. Encode C8, expanded algebra A, and operation tables +, *, Box, Diamond.
+- [x] B1. Encode C8, expanded algebra A, and operation tables +, *, Box, Diamond.
 - [ ] B2. Enumerate subalgebras, congruences and homomorphic images.
-- [ ] B3. Encode phi(x,y) := exists z (x+y=Diamond(z)) and verify unique outputs on A.
+- [x] B3. Encode phi(x,y) := exists z (x+y=Diamond(z)) and verify unique outputs on A.
 - [ ] B4. Reproduce the quotient obstruction showing the pp expansion is not closed under H.
 - [ ] B5. Add negative regression tests against assuming implicit definability implies congruence preservation.
 
