@@ -47,3 +47,10 @@ This executable finite model is not a machine proof of the paper's general metat
 Implicit operation, extendable implicit operation, pp expansion, Beth companion, simple Beth companion, congruence preserving, congruence extension property, amalgamation property, and strong epimorphism surjectivity are distinct concepts. Keep them distinct in APIs and proof obligations. Do not generalize a theorem beyond its hypotheses.
 
 The paper cites Carai, Kurtzhals and Moraschini, The Theory of Implicit Operations, arXiv:2512.14326v3 (2025), as its foundational source. That base paper must also be ingested before claiming complete coverage of the theory.
+
+
+## Executable Section 2 model
+
+The second implementation slice now includes the eight-element chain expansion from Theorem 2.1. Module src/artmat/section2_counterexample.py encodes the complete operation tables +, *, Box and Diamond, Heyting-chain operations, the pp relation exists z (x+y=Diamond(z)), the subalgebra A minus {a4}, and the proposed congruence theta identifying a6 with 1. Its validators exhaustively check uniqueness/totality of the pp operation, closure of the subalgebra, and compatibility of theta with every operation. Tests are in tests/test_section2_counterexample.py.
+
+This verifies the finite algebraic witnesses used in the paper's argument. The final model-theoretic proof that the quotient is excluded from the pp expansion remains a formal proof obligation, not a result inferred merely from these finite checks.
