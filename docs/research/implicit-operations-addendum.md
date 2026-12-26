@@ -106,6 +106,30 @@ These are deliberately negative tests: they fail if code equates implicit defina
 
 The implementation and a separate independent finite Python witness check are committed. The exact repository command `python -m unittest discover -s tests -v` has not been executed against a local checkout because the runtime could not resolve GitHub's download host. Therefore B5 remains unchecked until that command is run in a network-enabled or locally provisioned checkout.
 
+## Section 3 — encoded pp formulas and Proposition 3.7 (C1)
+
+For n >= 3, 1 <= m <= n-1, and s_{m,n} = join_{i=1}^{n+1} z_i^m, the implementation encodes:
+
+- d(x) = x join not-x;
+- psi_{m,n}(x,w_m,z_1^m,...,z_{n+1}^m) as the conjunction of all equalities d(x)=d(z_i^m), the output equation d(x) join not-not(x join s_{m,n}) = w_m, and the final disjunction of the two paper terms:
+  (s_{m,n} -> x) meet the pairwise negated meets among z_1^m,...,z_{m+1}^m, or
+  (s_{m,n} -> not-x) meet the pairwise negated meets among z_{m+2}^m,...,z_{n+1}^m,
+  required to equal 1;
+- gamma_{k,n} as y = join_{m=1}^k w_m together with every psi_{m,n} block;
+- phi_{k,n}(x,y) by existentially quantifying every z_i^m and w_m.
+
+Implementation: `src/artmat/pp_formulas.py`.
+- `evaluate_psi` evaluates the actual Heyting terms for supplied witnesses.
+- `psi_witnesses` constructs concrete witness tuples for every possible output of an individual psi block and rechecks them with `evaluate_psi`.
+- `phi_formula_outputs` combines the independent psi witness blocks using the final join equation.
+- `build_phi_witness` returns the complete existential witness for a requested satisfying pair.
+- `enumerate_psi_outputs_exhaustive` is an independent brute-force oracle with an explicit search-space guard.
+- `validate_phi_characterization` compares the executable formula with Proposition 3.7 and the independent Corollary 3.8 evaluator.
+
+The test suite `tests/test_pp_formulas.py` compares every psi block against the literal brute-force oracle for every input and m in A_3; checks phi_{k,n} for every input and valid k in A_3, A_4 and A_5; verifies concrete existential witnesses; and tests invalid parameters and search limits. All 8 C1 tests passed in the local isolated runner.
+
+The scalable witness constructor uses the paper's atom-count case split: for 0 < x < e with p atoms below x, an individual psi block at m admits only e when p>m, only 1 when p=m, and both e and 1 when p<m. Concrete tuples are built from singleton atoms and checked against every conjunct of psi. The brute-force oracle independently validates the complete individual-block output set in A_3. The A_4/A_5 validations are finite constructive witness checks against Proposition 3.7, not a general machine proof of the proposition.
+
 ## Scope limitations
 
 This executable finite model is not a machine proof of the paper's general metatheorems. It does not yet prove Beth definability, general amalgamation, or general closure results. A general pp-formula evaluator and Lean 4 proof layer are separate roadmap items.
