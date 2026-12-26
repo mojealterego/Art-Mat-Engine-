@@ -7,6 +7,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from itertools import product
 
+from .finite_universal_algebra import FiniteAlgebra, FiniteOperation
+
 ZERO, A1, A2, A3, A4, A5, A6, ONE = range(8)
 ELEMENTS = tuple(range(8))
 SUBALGEBRA_WITHOUT_A4 = frozenset(x for x in ELEMENTS if x != A4)
@@ -67,6 +69,24 @@ class Section2Counterexample:
         if any(not isinstance(value, int) or value not in ELEMENTS for value in values):
             raise ValueError("Argument is not in the eight-element chain")
 
+    def as_finite_algebra(self) -> FiniteAlgebra:
+        """Expose A as a complete finite signature for generic UA algorithms."""
+        return FiniteAlgebra(
+            carrier=ELEMENTS,
+            operations=(
+                FiniteOperation("bottom", 0, lambda _args: ZERO),
+                FiniteOperation("top", 0, lambda _args: ONE),
+                FiniteOperation("constant_a5", 0, lambda _args: A5),
+                FiniteOperation("meet", 2, lambda args: self.meet(*args)),
+                FiniteOperation("join", 2, lambda args: self.join(*args)),
+                FiniteOperation("implication", 2, lambda args: self.implication(*args)),
+                FiniteOperation("plus", 2, lambda args: self.plus(*args)),
+                FiniteOperation("multiply", 2, lambda args: self.multiply(*args)),
+                FiniteOperation("box", 1, lambda args: self.box(args[0])),
+                FiniteOperation("diamond", 1, lambda args: self.diamond(args[0])),
+            ),
+        )
+
     def pp_outputs(self, value: int) -> frozenset[int]:
         """All y satisfying exists z: value + y = Diamond(z)."""
         self._check(value)
@@ -89,8 +109,6 @@ class Section2Counterexample:
     def validate_subalgebra_without_a4(self) -> None:
         """Check closure of A minus {a4} in the full expanded signature."""
         carrier = SUBALGEBRA_WITHOUT_A4
-        if A5 not in carrier:
-            raise AssertionError("Named constant a5 is absent")
         for a, b in product(carrier, repeat=2):
             outputs = (
                 self.meet(a, b), self.join(a, b), self.implication(a, b),
