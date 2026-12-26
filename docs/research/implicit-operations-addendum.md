@@ -93,6 +93,19 @@ The test module `tests/test_section2_quotient_obstruction.py` checks:
 
 The finite code verifies the concrete witness and the contradiction's algebraic premises. The general preservation principle for existential-positive formulas is used as the mathematical inference in the paper; it is not claimed to have been independently machine-proved here. B4 remains unchecked in the roadmap until the repository's exact Python test suite is executed against the committed runtime, not only the isolated finite witness.
 
+## Section 2 — negative regression suite (B5 implementation)
+
+The regression suite is in `tests/test_section2_implicit_regressions.py`. It protects four distinct facts that must not be conflated:
+
+1. The pp formula defines a total, unique unary operation on the original algebra A.
+2. The partition theta is a congruence on C=A\{a4}, but extending the same identification to A fails; multiplication witnesses the failure because a4*a6=1 and a4*1=0.
+3. After adjoining the implicitly defined operation to C, theta remains a congruence of the expanded C.
+4. The quotient C/theta still satisfies total, unique pp-definedness, yet its inherited unary symbol has a different value at [0]. Thus the quotient does not satisfy the defining interpretation required in the pp expansion.
+
+These are deliberately negative tests: they fail if code equates implicit definability with congruence preservation or silently treats theta as a congruence of the whole A. The tests do not claim that every implicitly defined operation fails congruence preservation; they lock down this specific counterexample.
+
+The implementation and a separate independent finite Python witness check are committed. The exact repository command `python -m unittest discover -s tests -v` has not been executed against a local checkout because the runtime could not resolve GitHub's download host. Therefore B5 remains unchecked until that command is run in a network-enabled or locally provisioned checkout.
+
 ## Scope limitations
 
 This executable finite model is not a machine proof of the paper's general metatheorems. It does not yet prove Beth definability, general amalgamation, or general closure results. A general pp-formula evaluator and Lean 4 proof layer are separate roadmap items.
