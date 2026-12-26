@@ -66,23 +66,29 @@ This is exact finite-model evidence for the claims about A, C and B. It is not a
 
 ## Section 2 — quotient obstruction (B4 implementation)
 
-The finite certificate is implemented in `src/artmat/section2_quotient_obstruction.py`. It builds the expansion (A_f) by adjoining the unary operation defined by the pp formula, restricts it to (C=A\\setminus\\{a_4\\}), verifies that \\(\\theta\\) is a congruence of this expanded subalgebra, and constructs (Q=C/\\theta).
+The finite certificate is implemented in `src/artmat/section2_quotient_obstruction.py`. It builds the expansion A_f by adjoining the unary operation defined by the pp formula, restricts it to C = A minus {a4}, verifies that theta is a congruence of this expanded subalgebra, and constructs Q = C/theta.
 
-On (Q), the formula \\(\\varphi(x,y)\\equiv\\exists z(x+y=\\Diamond z)\\) is checked to be total and single-valued. At the zero class it returns the top class:
+On Q, the formula phi(x,y) := exists z (x + y = Diamond(z)) is checked to be total and single-valued. At the zero class it returns the top class:
 ```
 phi_Q([0], y)  =>  y = [1] = [a6]
 ```
-The operation inherited from the expansion of (C) instead returns:
+An explicit witness is z = [1], and the certificate checks the equation:
+```
+[0] + [1] = [a6] = [1] = Diamond([1])
+```
+
+The operation inherited from the expansion of C instead returns:
 ```
 g_f^Q([0]) = [g_f^C(0)] = [f^A(0)] = [a3]
 ```
-The two quotient classes are distinct because \\(a_3\\not\\mathrel{\\theta}1\\). Therefore, if (Q) were a subalgebra of some (D[L_F]) in the pp expansion, preservation of the existential-positive formula under subalgebras would force (g_f^D([0])=[1]), while restriction of the expanded operation to (Q) forces (g_f^D([0])=[a_3]). This is the contradiction in the paper's proof that (Q\\notin M), so (M) is not closed under homomorphic images.
+The classes [a3] and [1] are distinct because theta identifies only a6 with 1. Therefore, if Q were a subalgebra of some D[L_F] in the pp expansion, preservation of the existential-positive formula under subalgebras would force g_f^D([0]) = [1], while restriction of the expanded operation to Q forces g_f^D([0]) = [a3]. This is the contradiction in the paper's proof that Q is not in M, so M is not closed under homomorphic images.
 
 The test module `tests/test_section2_quotient_obstruction.py` checks:
-- \\(\\theta\\) is a congruence after adjoining (g_f) to (C);
-- (Q) has six elements;
-- \\(\\varphi\\) is total and single-valued on all of (Q);
-- at \\([0]\\), the pp value is \\([1]\\), while the induced operation value is \\([a_3]\\);
+- theta is a congruence after adjoining g_f to C;
+- Q has six elements;
+- phi is total and single-valued on all of Q;
+- the explicit existential witness satisfies the pp equation at [0];
+- at [0], the pp value is [1], while the induced operation value is [a3];
 - invalid pp-formula inputs fail closed.
 
 The finite code verifies the concrete witness and the contradiction's algebraic premises. The general preservation principle for existential-positive formulas is used as the mathematical inference in the paper; it is not claimed to have been independently machine-proved here. B4 remains unchecked in the roadmap until the repository's exact Python test suite is executed against the committed runtime, not only the isolated finite witness.
