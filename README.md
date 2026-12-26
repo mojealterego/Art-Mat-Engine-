@@ -12,6 +12,7 @@ A research-grade mathematical engine for finite algebra, implicit operations and
 - Quotient construction with validated congruence kernels and explicit quotient projections.
 - A finite certificate for the Section 2 quotient obstruction, including an explicit pp witness and the mismatch between the pp value and inherited operation value.
 - Negative regressions distinguishing implicit definability from congruence preservation.
+- Executable Section 3 pp-formula semantics, existential witness construction and Proposition 3.7 validation for A_3, A_4 and A_5.
 
 ## Verification
 
