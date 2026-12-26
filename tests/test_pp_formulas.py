@@ -31,10 +31,14 @@ class Section3PpFormulaTests(unittest.TestCase):
             with self.subTest(k=k):
                 validate_phi_characterization(algebra, k)
                 for x in algebra.elements:
+                    outputs = phi_formula_outputs(algebra, k, x)
                     self.assertEqual(
-                        phi_formula_outputs(algebra, k, x),
+                        outputs,
                         proposition_3_7_outputs(algebra, k, x),
                     )
+                    for y in outputs:
+                        witness = build_phi_witness(algebra, k, x, y)
+                        validate_phi_witness(algebra, k, x, witness)
 
     def test_phi_formula_matches_characterization_for_a4_and_a5(self):
         for atoms in (
@@ -45,6 +49,10 @@ class Section3PpFormulaTests(unittest.TestCase):
             for k in range(1, len(atoms)):
                 with self.subTest(n=len(atoms), k=k):
                     validate_phi_characterization(algebra, k)
+                    for x in algebra.elements:
+                        for y in phi_formula_outputs(algebra, k, x):
+                            witness = build_phi_witness(algebra, k, x, y)
+                            validate_phi_witness(algebra, k, x, witness)
 
     def test_concrete_existential_witnesses_satisfy_all_formula_blocks(self):
         algebra = FiniteHeytingAlgebra(("a", "b", "c", "d"))
