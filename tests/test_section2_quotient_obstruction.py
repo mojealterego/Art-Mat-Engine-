@@ -32,6 +32,20 @@ class Section2QuotientObstructionTests(unittest.TestCase):
             self.certificate.top_class,
         )
 
+    def test_stored_witness_satisfies_the_pp_equation(self):
+        quotient = self.certificate.quotient_result.algebra
+        self.assertEqual(
+            quotient.apply(
+                "plus",
+                self.certificate.zero_class,
+                self.certificate.top_class,
+            ),
+            quotient.apply(
+                "diamond",
+                self.certificate.diamond_witness_class,
+            ),
+        )
+
     def test_inherited_operation_at_zero_returns_a3_class(self):
         self.assertEqual(
             self.certificate.inherited_operation_output,
