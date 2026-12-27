@@ -40,10 +40,14 @@ The quotient-obstruction certificate and independent finite witness checks valid
 
 For A_n, the special element TOP is strictly greater than every subset, including the full set e. Thus e < TOP; confusing these elements breaks the construction and the operation definitions.
 
+## Lean 4 formalization
+
+A dependency-free Lean 4 project now lives in `lean/`. It pins `leanprover/lean4:v4.19.0` and defines the carrier A_n, its order, meet, join, Heyting implication, negation, and the finite family f_{k,n}. The D1 build and concrete three-atom computation examples are reproducible with `cd lean && lake build`. The Lean proof boundary and remaining D2–D5 obligations are documented in `docs/research/lean-formalization.md`.
+
 ## Research source
 
 Luca Carai, Miriam Kurtzhals, Tommaso Moraschini, *An Addendum to “The Theory of Implicit Operations”*, arXiv:2601.00006v2 (21 June 2026). See `docs/research/implicit-operations-addendum.md`.
 
 ## Status
 
-The finite Section 2 enumerator and quotient-obstruction certificate are implemented; B4 and B5 are closed. The concrete B_n and L_{F_n} implementation is complete; C2 is closed. C3 verifies finite congruence preservation and extension witnesses for B_3 and B_4. C4 implements finite automorphism, embedding-conjugacy and nontrivial amalgamation witnesses for B_3 and B_4. C5 records the no-simple-Beth-companion contradiction with explicit literature dependencies; the cited arbitrary-class theorems are not independently proved in Python. Lean 4 formalization remains separate roadmap work.
+The finite Section 2 enumerator and quotient-obstruction certificate are implemented; B4 and B5 are closed. The concrete B_n and L_{F_n} implementation is complete; C2 is closed. C3 verifies finite congruence preservation and extension witnesses for B_3 and B_4. C4 implements finite automorphism, embedding-conjugacy and nontrivial amalgamation witnesses for B_3 and B_4. C5 records the no-simple-Beth-companion contradiction with explicit literature dependencies; the cited arbitrary-class theorems are not independently proved in Python. D1 now has a pinned, dependency-free Lean 4 project and a passing Lake build; the D2–D5 general proof obligations remain open.

@@ -28,7 +28,7 @@
 
 ## Track D — formal verification
 
-- [ ] D1. Create a Lean 4 project with definitions of A_n, Heyting operations and f(k,n).
+- [x] D1. Create a Lean 4 project with definitions of A_n, Heyting operations and f(k,n).
 - [ ] D2. Prove bounded distributive lattice laws and Heyting adjunction.
 - [ ] D3. Prove the atom-count characterization of f(k,n) for the finite model.
 - [ ] D4. Port the Section 2 counterexample and Section 3 metatheorems where feasible.
@@ -115,3 +115,16 @@ This closes C5's requested formalization of the contradiction with a strict boun
 ## Acceptance gates
 
 A checkbox is complete only when implementation exists, tests/proofs execute successfully, and reproducible commands and evidence are committed. Finite exhaustive checks are not substitutes for general mathematical proofs.
+
+
+## Verification record — 27 December 2026 (D1)
+
+D1 was implemented against the existing `main` baseline `e9723f47b64922b5e459fe71c72215d637e8a38c`. The `lean/` directory is a standalone Lake project pinned to `leanprover/lean4:v4.19.0` and has no external package dependencies.
+
+The carrier is encoded as `Option (Fin n → Bool)`: `some bits` represents a subset of the atom set and `none` is the fresh greatest element. The full powerset element `e` remains `some (fun _ => true)`, so it is distinct from `top = none`. The Lean modules define the order, meet, join, Heyting implication, negation, atom counting, parameter guard and f_{k,n}. Compiled examples check atom counts and the operation on singleton/two-atom subsets of A_3, plus the 0/e/TOP boundary values.
+
+Exact verification in the isolated Lean 4.19.0 environment:
+- `cd lean && lake build` — PASS.
+- Build completed successfully with the pinned compiler; no Mathlib or external Lake dependency was resolved.
+
+D1 closes only the formal project and definition gate. The bounded distributive lattice and Heyting-adjunction proofs (D2), atom-count characterization (D3), Section 2/3 port (D4), and offline/toolchain proof workflow (D5) remain open. No D2/D3 theorem is claimed by this build.

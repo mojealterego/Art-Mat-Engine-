@@ -1,0 +1,19 @@
+# Lean 4 formalization
+
+This directory is a dependency-free Lean 4 project. It pins `leanprover/lean4:v4.19.0` and uses only Lean's core libraries; no Mathlib or network-resolved package is required.
+
+## Build
+
+From this directory:
+
+```sh
+lake build
+```
+
+## Encoding
+
+`A n := Option (Fin n → Bool)`. A Boolean characteristic function represents a subset of the n-element atom set. `some bits` is the powerset part, while `none` is a fresh greatest element. In particular `e = some (fun _ => true)` and `top = none`, so `e ≠ top`.
+
+The module defines the order, meet, join, Heyting implication and negation. `ImplicitOperations` defines the source parameter guard and total interpretation of `f_{k,n}`; the mathematical family is used under `n ≥ 3` and `1 ≤ k < n`.
+
+D1 supplies the formal definitions and elementary carrier/order sanity results. General lattice identities, Heyting adjunction and the atom-count theorem remain D2/D3 proof obligations; they are not claimed here.
