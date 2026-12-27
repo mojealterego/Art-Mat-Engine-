@@ -34,6 +34,8 @@
 - [ ] D4. Port the Section 2 counterexample and Section 3 metatheorems where feasible.
 - [ ] D5. Pin compiler/toolchain versions and run proofs offline.
 
+> C2 implementation note: `src/artmat/expanded_algebras.py` and `tests/test_expanded_algebras.py` are present. The C2-specific isolated runner passed 8/8 tests, but the checkbox remains open until the exact full-repository suite is executed on a complete checkout.
+
 ## Acceptance gates
 
 A checkbox is complete only when implementation exists, tests/proofs execute successfully, and reproducible commands and evidence are committed. Finite exhaustive checks are not substitutes for general mathematical proofs.

@@ -1,5 +1,12 @@
 """Art-Mat-Engine: finite algebra research primitives."""
 
+from .expanded_algebras import (
+    ExpandedHeytingAlgebra,
+    LanguageLFN,
+    OperationSymbol,
+    build_b_n,
+    language_l_fn,
+)
 from .finite_universal_algebra import (
     FiniteAlgebra,
     FiniteOperation,
@@ -27,6 +34,11 @@ from .section2_quotient_obstruction import (
 )
 
 __all__ = [
+    "ExpandedHeytingAlgebra",
+    "LanguageLFN",
+    "OperationSymbol",
+    "build_b_n",
+    "language_l_fn",
     "FiniteAlgebra",
     "FiniteOperation",
     "HomomorphicImage",

@@ -130,6 +130,31 @@ The test suite `tests/test_pp_formulas.py` compares every psi block against the 
 
 The scalable witness constructor uses the paper's atom-count case split: for 0 < x < e with p atoms below x, an individual psi block at m admits only e when p>m, only 1 when p=m, and both e and 1 when p<m. Concrete tuples are built from singleton atoms and checked against every conjunct of psi. The brute-force oracle independently validates the complete individual-block output set in A_3. The A_4/A_5 validations are finite constructive witness checks against Proposition 3.7, not a general machine proof of the proposition.
 
+## Section 3 — expanded algebras B_n and language L_{F_n} (C2)
+
+The source defines, for every n >= 3,
+
+- F_n = {f_{k,n} : 1 <= k <= n-1};
+- L_{F_n} = L union {l_f : f in F_n}, where L is the Heyting-algebra signature;
+- B_n = A_n[L_{F_n}], which is defined because Corollary 3.8 makes every f^{A_n} total;
+- B(n) = S(V(A_n)[L_{F_n}]), the pp expansion considered in Theorem 3.9.
+
+These are different objects: B_n is one concrete expanded algebra on the carrier of A_n, whereas B(n) is a class of algebras. Proposition 3.10 states B(n) = V(B_n) and B(n)^{fsi} = IS(B_n). The implementation in this stage constructs B_n and its finite language; it does not claim to implement or prove the class-level identities.
+
+The base signature is represented by the symbols `meet`, `join`, `implication`, `zero`, and `one`. Negation is not added as a primitive symbol because it is a term operation in the Heyting signature. For each k in {1, ..., n-1}, the language contains exactly one additional unary symbol, represented by the stable code name `l_f_{k}_{n}`. Its interpretation is the existing Corollary 3.8 evaluator `implicit_operation_f_kn`.
+
+Implementation: `src/artmat/expanded_algebras.py`.
+
+- `language_l_fn(n)` returns the complete finite signature L_{F_n}.
+- `LanguageLFN.symbol_for(k)` retrieves the unary symbol for f_{k,n} and rejects out-of-range indices.
+- `build_b_n(A_n)` constructs the expanded finite algebra, keeping exactly the same carrier (all 2^n subsets plus the fresh TOP element).
+- `ExpandedHeytingAlgebra.apply` evaluates symbols through the existing finite-algebra kernel; `apply_implicit(k, x)` evaluates l_{f_{k,n}}.
+- Construction checks closure and totality through `FiniteAlgebra`; `validate()` additionally checks every base reduct operation and every added unary operation against f_{k,n}^{A_n} on every carrier element.
+
+The test module `tests/test_expanded_algebras.py` checks the exact symbol set, arities, unchanged carrier, preservation of the Heyting reduct, totality and closure of every added operation, agreement with f_{k,n} for every k and every element in A_3, A_4 and A_5, boundary cases, and invalid inputs. The language signature itself is checked for n = 3 through 7.
+
+Verification status for this change: the C2-specific isolated runner passed 8/8 tests and `python -m compileall` passed. The runner used a local isolated harness with interface-compatible finite-algebra dependencies; it was not the exact full repository checkout. A local Git clone was blocked because the environment could not resolve github.com, and Ruff is not installed. Therefore C2 remains unchecked in the roadmap until the exact repository test suite is executed.
+
 ## Scope limitations
 
 This executable finite model is not a machine proof of the paper's general metatheorems. It does not yet prove Beth definability, general amalgamation, or general closure results. A general pp-formula evaluator and Lean 4 proof layer are separate roadmap items.

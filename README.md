@@ -13,6 +13,7 @@ A research-grade mathematical engine for finite algebra, implicit operations and
 - A finite certificate for the Section 2 quotient obstruction, including an explicit pp witness and the mismatch between the pp value and inherited operation value.
 - Negative regressions distinguishing implicit definability from congruence preservation.
 - Executable Section 3 pp-formula semantics, existential witness construction and Proposition 3.7 validation for A_3, A_4 and A_5.
+- Concrete finite expansions B_n = A_n[L_{F_n}] with the exact Heyting signature and every total unary interpretation l_{f_{k,n}}.
 
 ## Verification
 
@@ -39,4 +40,4 @@ Luca Carai, Miriam Kurtzhals, Tommaso Moraschini, *An Addendum to “The Theory 
 
 ## Status
 
-The finite Section 2 enumerator, quotient-obstruction certificate and negative regression tests are implemented. The exact repository test suite still needs to run against the committed runtime before B4 and B5 can be marked complete. General Beth-companion metatheorems and Lean 4 proofs remain separate roadmap work.
+The finite Section 2 enumerator, quotient-obstruction certificate and negative regression tests are implemented. The exact repository test suite still needs to run against the committed runtime before B4 and B5 can be marked complete. The concrete B_n and L_{F_n} implementation has 8 passing C2-specific isolated tests; the exact full-repository test suite remains pending. General Beth-companion metatheorems and Lean 4 proofs remain separate roadmap work.
