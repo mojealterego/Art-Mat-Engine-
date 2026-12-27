@@ -155,6 +155,33 @@ The test module `tests/test_expanded_algebras.py` checks the exact symbol set, a
 
 Verification status for this change: all 8 C2-specific tests passed as part of the complete repository suite (46/46). The exact checkout also passed `python -m compileall -q src tests`, `python -m ruff check src tests`, and `python -m ruff format --check src tests`. The full suite was executed in an isolated Python 3.11 environment using the GitHub archive for the verified commit, not on the local container whose DNS cannot resolve github.com. C2's finite implementation gate is complete; the class-level identities for B(n) stated in Proposition 3.10 are not implemented or claimed as proved here.
 
+## Section 3 — finite congruence preservation and extension witnesses (C3)
+
+The C3 implementation follows the finite part of the proof of Theorem 3.9 and Proposition 3.10, Claim 3.11 (printed pages 14–15 of the supplied article).
+
+The source's finite argument has two related but distinct checks:
+
+1. For every C in IS(B_n), Con(C) = Con(C restricted to the Heyting signature). The source extends a congruence of C's Heyting reduct to a congruence of A_n using the congruence extension property of Heyting algebras, then uses Con(A_n) = Con(B_n) to ensure compatibility with the additional implicit-operation symbols. Restricting that full congruence back to C proves preservation.
+2. The resulting equality of congruence lattices is then used in Claim 3.11 to characterize the finitely subdirectly irreducible members of V(B_n). The broader class-level argument also uses Proposition 3.18 (pp expansions preserve relative congruence extension), Proposition 3.19 (B(n) has CEP), Proposition 3.20 (B(n) has AP), and Theorem 3.9.
+
+Implementation: src/artmat/congruence_properties.py.
+
+- enumerate_heyting_congruences(reduct) enumerates all congruences using the finite Heyting filter correspondence. In a finite lattice each filter is principal; generator g induces a ≡ b exactly when g ≤ (a → b) ∧ (b → a). Every resulting partition is checked against the complete operation table and the Heyting laws.
+- validate_finite_congruence_properties(B_n) enumerates every non-empty subalgebra C of the concrete B_n. For each congruence of C's Heyting reduct, it verifies compatibility with the full expanded signature and finds a congruence of the full A_n reduct whose restriction is exactly the local congruence.
+- Every selected extension is additionally checked as a congruence of B_n. The returned CongruenceExtensionWitness records C, the local partition, the target partition, and the principal-filter generator. CongruencePreservationReport records exhaustive counts and exposes separate preservation and extension status.
+- The verifier validates the Heyting lattice laws and Heyting adjunction rather than trusting operation names alone. Explicit limits on candidate subsets, subalgebras and local congruences fail closed instead of returning partial evidence.
+
+Finite verification performed:
+
+| Model | Carrier size | Candidate non-empty subsets | Subalgebras | Full reduct congruences | Local congruences checked | Preserved | Extension witnesses |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| B_3 | 9 | 511 | 6 | 9 | 29 | 29 | 29 |
+| B_4 | 17 | 131,071 | 16 | 17 | 111 | 111 | 111 |
+
+The B_3 test independently compares principal-filter congruence enumeration with brute-force partition enumeration for every one of its six subalgebras. Every extension witness is checked by restricting the target partition back to its source subalgebra. The B_4 run exhaustively checks all 16 subalgebras and all 111 local congruences using the principal-filter characterization.
+
+Scope: this is exhaustive finite evidence for B_3 and B_4. The default candidate-subset ceiling is 250,000, so B_5 and larger are intentionally rejected by default before enumeration (B_5 would require considering 2^33 - 1 non-empty carrier subsets). Raising a limit does not turn a finite check into a proof for arbitrary n. The arguments in Proposition 3.10, Propositions 3.18–3.20 and Theorem 3.9 remain paper-level general results; this implementation does not formalize or prove their model-theoretic steps.
+
 ## Scope limitations
 
 This executable finite model is not a machine proof of the paper's general metatheorems. It does not yet prove Beth definability, general amalgamation, or general closure results. A general pp-formula evaluator and Lean 4 proof layer are separate roadmap items.

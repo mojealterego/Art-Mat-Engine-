@@ -22,7 +22,7 @@
 
 - [x] C1. Encode pp formulas phi(k,n) and validate the paper's characterization on A_n.
 - [x] C2. Represent expanded algebras B_n and language extension L_Fn.
-- [ ] C3. Implement finite congruence-preservation and extension-witness checks.
+- [x] C3. Implement finite congruence-preservation and extension-witness checks.
 - [ ] C4. Implement finite embedding/amalgamation witnesses and automorphism arguments.
 - [ ] C5. Formalize the no-simple-Beth-companion argument without conflating finite evidence with the general proof.
 
@@ -47,6 +47,25 @@ The full repository was checked out from GitHub commit `e061c7ec7590158f86566497
 The final lint-clean source and tests are committed in the follow-up verification commit. This evidence closes the finite implementation gates B4, B5 and C2. It does not claim a machine proof of the paper's general model-theoretic results.
 
 
+
+## Verification record — 27 December 2026 (C3)
+
+C3 was implemented on the existing main branch from baseline commit f078481a91e48eb87b96f066a3633bfa7b5c8ca1. The repository was checked out from the exact candidate tree in an isolated Python 3.11 environment. Final checks on that complete tree:
+
+- python -m pip install -e . — PASS
+- python -m ruff check src tests — PASS
+- python -m ruff format --check src tests — PASS
+- python -m compileall -q src tests — PASS
+- python -m unittest discover -s tests -v — PASS, 52 tests
+
+C3 finite evidence:
+- B_3: all 6 subalgebras, 29 local Heyting congruences, all 29 preserved by the expanded signature, and 29 explicit extensions to congruences of the full B_3.
+- B_4: all 16 subalgebras, 111 local Heyting congruences, all 111 preserved, and 111 explicit extensions to the full B_4.
+- The full reduct congruence sets have 9 members for A_3 and 17 for A_4; all are compatible with the expanded B_n signature.
+- For every B_3 subalgebra, the principal-filter enumeration was cross-checked against exhaustive partition enumeration.
+- B_5 is rejected by the default exhaustive candidate-subset guard before subalgebra enumeration: 8,589,934,591 candidate subsets exceed the 250,000 default limit.
+
+This closes the finite implementation gate C3. It does not machine-prove the arbitrary-n results or the class-level Beth-companion, CEP, AP, and strong-epimorphism arguments in the paper. C4 and C5 remain open.
 
 ## Acceptance gates
 

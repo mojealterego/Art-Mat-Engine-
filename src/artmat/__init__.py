@@ -1,5 +1,11 @@
 """Art-Mat-Engine: finite algebra research primitives."""
 
+from .congruence_properties import (
+    CongruenceExtensionWitness,
+    CongruencePreservationReport,
+    enumerate_heyting_congruences,
+    validate_finite_congruence_properties,
+)
 from .expanded_algebras import (
     ExpandedHeytingAlgebra,
     LanguageLFN,
@@ -35,6 +41,8 @@ from .section2_quotient_obstruction import (
 
 __all__ = [
     "TOP",
+    "CongruenceExtensionWitness",
+    "CongruencePreservationReport",
     "ExpandedHeytingAlgebra",
     "FiniteAlgebra",
     "FiniteHeytingAlgebra",
@@ -52,12 +60,14 @@ __all__ = [
     "build_phi_witness",
     "build_section2_quotient_obstruction",
     "d_term",
+    "enumerate_heyting_congruences",
     "enumerate_psi_outputs_exhaustive",
     "evaluate_psi",
     "implicit_operation_f_kn",
     "language_l_fn",
     "phi_formula_outputs",
     "psi_possible_outputs",
+    "validate_finite_congruence_properties",
     "validate_phi_characterization",
     "validate_phi_witness",
 ]
