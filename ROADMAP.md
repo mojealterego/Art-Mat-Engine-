@@ -23,7 +23,7 @@
 - [x] C1. Encode pp formulas phi(k,n) and validate the paper's characterization on A_n.
 - [x] C2. Represent expanded algebras B_n and language extension L_Fn.
 - [x] C3. Implement finite congruence-preservation and extension-witness checks.
-- [ ] C4. Implement finite embedding/amalgamation witnesses and automorphism arguments.
+- [x] C4. Implement finite embedding/amalgamation witnesses and automorphism arguments.
 - [ ] C5. Formalize the no-simple-Beth-companion argument without conflating finite evidence with the general proof.
 
 ## Track D — formal verification
@@ -66,6 +66,26 @@ C3 finite evidence:
 - B_5 is rejected by the default exhaustive candidate-subset guard before subalgebra enumeration: 8,589,934,591 candidate subsets exceed the 250,000 default limit.
 
 This closes the finite implementation gate C3. It does not machine-prove the arbitrary-n results or the class-level Beth-companion, CEP, AP, and strong-epimorphism arguments in the paper. C4 and C5 remain open.
+
+## Verification record — 27 December 2026 (C4)
+
+C4 was implemented on the existing main branch from baseline commit 17b6304fb2855619f12cd579820b471c82facf9b. The exact complete repository tree was tested in an isolated Python 3.11 environment.
+
+Final commands on the C4 candidate tree:
+- python -m pip install -e . — PASS
+- python -m ruff check src tests — PASS
+- python -m ruff format --check src tests — PASS
+- python -m compileall -q src tests — PASS
+- python -m unittest discover -s tests -v — PASS, 58 tests
+
+Finite C4 evidence:
+- Proposition 3.12: every atom permutation was tested as an automorphism of the complete expanded signature; 6 permutations for B_3 and 24 for B_4.
+- Proposition 3.13(i): a pointwise-stabilizing atom transposition was constructed for every eligible pair (C,b), with b outside C and b != e; 24 witnesses for B_3 and 160 for B_4.
+- Proposition 3.13(ii): three ordered pairs of embeddings were checked for every subalgebra; 18 conjugacy diagrams for B_3 and 48 for B_4.
+- Proposition 3.20, finite nontrivial branch: every ordered pair of concrete subalgebras was used to form an intersection-source diagram and a commuting amalgam into B_n; 36 diagrams for B_3 and 256 for B_4.
+- Proposition 3.20, trivial branch: a separate constructor validates three one-element algebras with the complete L_{F_n} signature and builds their unique commuting one-element amalgam.
+
+The nontrivial constructor accepts concrete subalgebras of B_n and embeddings into those subalgebras. The trivial branch is represented separately by one-element finite algebras with the full signature. These finite witnesses do not machine-prove the arbitrary-n propositions or the class-level amalgamation property of B(n). C5 remains open.
 
 ## Acceptance gates
 

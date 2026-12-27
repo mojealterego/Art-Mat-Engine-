@@ -182,6 +182,39 @@ The B_3 test independently compares principal-filter congruence enumeration with
 
 Scope: this is exhaustive finite evidence for B_3 and B_4. The default candidate-subset ceiling is 250,000, so B_5 and larger are intentionally rejected by default before enumeration (B_5 would require considering 2^33 - 1 non-empty carrier subsets). Raising a limit does not turn a finite check into a proof for arbitrary n. The arguments in Proposition 3.10, Propositions 3.18–3.20 and Theorem 3.9 remain paper-level general results; this implementation does not formalize or prove their model-theoretic steps.
 
+## Section 3 — atom automorphisms, embedding conjugacy and finite amalgamation (C4)
+
+This implementation follows the finite constructions on printed pages 15–21 of the supplied article:
+
+- Proposition 3.12: each permutation of the atoms of A_n induces an automorphism of A_n. Since B_n = A_n[L_{F_n}] and the added operations are determined by atom counts, the same permutation preserves the complete expanded signature.
+- Proposition 3.13(i): for C ≤ B_n and b ∈ B_n − (C ∪ {e}), an automorphism of B_n fixes C pointwise and moves b. The proof partitions the atoms of B_n into blocks X_a = at_{B_n}(a), indexed by atoms a of C, then swaps two atoms in one block that is only partially below b.
+- Proposition 3.13(ii): for two embeddings g,h:A→B_n, an atom permutation can be chosen so that g = σ* ∘ h. The cardinalities of the blocks at_{B_n}(g(a)) and at_{B_n}(h(a)) agree because the unary operations ℓ_{f_{k,n}} encode the threshold of the number of atoms below each embedded atom.
+- Proposition 3.20, nontrivial case: after representing the two fsi targets as concrete subalgebras of B_n, the preceding conjugacy gives a commuting amalgamation diagram with target B_n.
+
+Implementation: src/artmat/embedding_amalgamation.py.
+
+- build_atom_permutation_automorphism(B_n, permutation) constructs the atom-induced map and validates bijectivity and preservation of every operation and constant in the full expanded signature, not only the Heyting reduct.
+- build_pointwise_stabilizer_automorphism(B_n, C, b) computes the atoms of C, their target support blocks, and a transposition crossing the boundary of at_{B_n}(b). It then verifies that every element of C is fixed and b is moved.
+- build_embedding_automorphism_witness(B_n, A, g, h) validates both embeddings for the complete L_{F_n} signature, extracts atom-support blocks, checks the threshold signature for every k, completes the support-block bijection to a permutation, and verifies g = σ* ∘ h on every source element.
+- build_finite_amalgamation_witness(B_n, A, B, C, g, h) validates concrete subalgebra targets B,C ≤ B_n and their source embeddings. It returns the inclusion of B and the composition of the inclusion of C with the conjugating automorphism; both legs are checked as embeddings and the square is checked element by element.
+- build_trivial_amalgamation_witness(B_n, A, B, C, g, h) handles the separate trivial branch: it validates one-element source/target algebras with the complete L_{F_n} signature and builds the one-element amalgam with the unique maps.
+- AutomorphismWitness, EmbeddingConjugacyWitness, FiniteAmalgamationWitness and TrivialAmalgamationWitness retain the atom permutation, element maps, source diagram and commuting-square evidence.
+
+The implementation fails closed on incomplete or non-injective embeddings, wrong operation signatures, non-subalgebras, invalid atom permutations, missing support coverage, incompatible threshold signatures, or a non-commuting amalgam.
+
+Finite verification performed:
+
+| Construction | B_3 | B_4 |
+|---|---:|---:|
+| All atom permutations checked (Proposition 3.12) | 6 | 24 |
+| Pointwise stabilizer witnesses (Proposition 3.13(i)) | 24 | 160 |
+| Embedding-conjugacy diagrams (Proposition 3.13(ii)) | 18 | 48 |
+| Amalgamation diagrams for all ordered subalgebra pairs (Proposition 3.20 finite branch) | 36 | 256 |
+
+For embedding conjugacy, three ordered pairs of embeddings induced by atom permutations were tested for every subalgebra. For amalgamation, every ordered pair of concrete subalgebras was tested; the source was their intersection and the two embeddings were induced by fixed atom rotations. The resulting target was B_n in every case.
+
+Scope: this verifies the concrete finite constructions for B_3 and B_4 and provides reusable constructors for supplied finite inputs. The two amalgamation branches are represented separately: concrete nontrivial subalgebras of B_n, and one-element trivial algebras. These computations do not prove the arbitrary-n statements of Propositions 3.12–3.13 or the class-level amalgamation property in Proposition 3.20. Theorem 3.9 and the general Beth-companion argument remain paper-level results, not formal proofs produced by this repository.
+
 ## Scope limitations
 
 This executable finite model is not a machine proof of the paper's general metatheorems. It does not yet prove Beth definability, general amalgamation, or general closure results. A general pp-formula evaluator and Lean 4 proof layer are separate roadmap items.

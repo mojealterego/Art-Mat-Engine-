@@ -15,6 +15,7 @@ A research-grade mathematical engine for finite algebra, implicit operations and
 - Executable Section 3 pp-formula semantics, existential witness construction and Proposition 3.7 validation for A_3, A_4 and A_5.
 - Concrete finite expansions B_n = A_n[L_{F_n}] with the exact Heyting signature and every total unary interpretation l_{f_{k,n}}.
 - Finite congruence-preservation checks on every subalgebra of B_3 and B_4, with explicit congruence-extension witnesses into the full A_n reduct.
+- Atom-permutation automorphisms of B_n, pointwise stabilizer automorphisms, conjugacy witnesses for pairs of embeddings, and finite amalgamation witnesses for subalgebra diagrams in B_3 and B_4, including the separate one-element trivial case.
 
 ## Verification
 
@@ -32,7 +33,7 @@ python -m unittest discover -s tests -v
 
 The exhaustive finite algorithms are intended for small carriers. C3 principal-filter congruence enumeration is exhaustive, but its subalgebra search considers every non-empty subset of B_n's carrier; the default 250,000-candidate guard therefore permits B_3 and B_4 and rejects larger searches unless explicitly raised. General congruence, amalgamation and Beth-companion theorems are not proved by these finite checks. The older generic partition and isomorphism enumerators also grow with Bell numbers and factorial carrier size.
 
-The quotient-obstruction certificate and independent finite witness checks validate the concrete algebraic counterexample. The general preservation principle for existential-positive formulas is used as the mathematical inference in the paper, not claimed as an independently machine-proved theorem. The complete repository test suite previously passed 46/46 on commit e061c7ec7590158f865664971fa1da121de7a0fd. C3 adds six regression tests for finite congruence preservation and extension witnesses; final verification for the resulting 52-test tree is recorded in ROADMAP.md.
+The quotient-obstruction certificate and independent finite witness checks validate the concrete algebraic counterexample. The general preservation principle for existential-positive formulas is used as the mathematical inference in the paper, not claimed as an independently machine-proved theorem. The complete repository suite currently contains 57 tests; the exact final commit and all verification commands are recorded in ROADMAP.md.
 
 ## Mathematical convention
 
@@ -44,4 +45,4 @@ Luca Carai, Miriam Kurtzhals, Tommaso Moraschini, *An Addendum to “The Theory 
 
 ## Status
 
-The finite Section 2 enumerator, quotient-obstruction certificate and negative regression tests passed the full 46-test repository suite; B4 and B5 are closed. The concrete B_n and L_{F_n} implementation is complete; C2 is closed. C3 includes finite congruence-preservation and extension-witness checks for B_3 and B_4. General Beth-companion metatheorems and Lean 4 proofs remain separate roadmap work.
+The finite Section 2 enumerator and quotient-obstruction certificate are implemented; B4 and B5 are closed. The concrete B_n and L_{F_n} implementation is complete; C2 is closed. C3 verifies finite congruence preservation and extension witnesses for B_3 and B_4. C4 implements finite automorphism, embedding-conjugacy and nontrivial amalgamation witnesses for B_3 and B_4. General Beth-companion metatheorems, class-level amalgamation proofs and Lean 4 formalization remain separate roadmap work.

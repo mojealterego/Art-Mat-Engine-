@@ -6,6 +6,17 @@ from .congruence_properties import (
     enumerate_heyting_congruences,
     validate_finite_congruence_properties,
 )
+from .embedding_amalgamation import (
+    AutomorphismWitness,
+    EmbeddingConjugacyWitness,
+    FiniteAmalgamationWitness,
+    TrivialAmalgamationWitness,
+    build_atom_permutation_automorphism,
+    build_embedding_automorphism_witness,
+    build_finite_amalgamation_witness,
+    build_pointwise_stabilizer_automorphism,
+    build_trivial_amalgamation_witness,
+)
 from .expanded_algebras import (
     ExpandedHeytingAlgebra,
     LanguageLFN,
@@ -41,10 +52,13 @@ from .section2_quotient_obstruction import (
 
 __all__ = [
     "TOP",
+    "AutomorphismWitness",
     "CongruenceExtensionWitness",
     "CongruencePreservationReport",
+    "EmbeddingConjugacyWitness",
     "ExpandedHeytingAlgebra",
     "FiniteAlgebra",
+    "FiniteAmalgamationWitness",
     "FiniteHeytingAlgebra",
     "FiniteOperation",
     "HeytingElement",
@@ -56,9 +70,15 @@ __all__ = [
     "QuotientResult",
     "Section2Counterexample",
     "Section2QuotientObstruction",
+    "TrivialAmalgamationWitness",
+    "build_atom_permutation_automorphism",
     "build_b_n",
+    "build_embedding_automorphism_witness",
+    "build_finite_amalgamation_witness",
     "build_phi_witness",
+    "build_pointwise_stabilizer_automorphism",
     "build_section2_quotient_obstruction",
+    "build_trivial_amalgamation_witness",
     "d_term",
     "enumerate_heyting_congruences",
     "enumerate_psi_outputs_exhaustive",
