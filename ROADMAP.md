@@ -29,7 +29,7 @@
 ## Track D — formal verification
 
 - [x] D1. Create a Lean 4 project with definitions of A_n, Heyting operations and f(k,n).
-- [ ] D2. Prove bounded distributive lattice laws and Heyting adjunction.
+- [x] D2. Prove bounded distributive lattice laws and Heyting adjunction.
 - [ ] D3. Prove the atom-count characterization of f(k,n) for the finite model.
 - [ ] D4. Port the Section 2 counterexample and Section 3 metatheorems where feasible.
 - [ ] D5. Pin compiler/toolchain versions and run proofs offline.
@@ -123,8 +123,31 @@ D1 was implemented against the existing `main` baseline `e9723f47b64922b5e459fe7
 
 The carrier is encoded as `Option (Fin n → Bool)`: `some bits` represents a subset of the atom set and `none` is the fresh greatest element. The full powerset element `e` remains `some (fun _ => true)`, so it is distinct from `top = none`. The Lean modules define the order, meet, join, Heyting implication, negation, atom counting, parameter guard and f_{k,n}. Compiled examples check atom counts and the operation on singleton/two-atom subsets of A_3, plus the 0/e/TOP boundary values.
 
-Exact verification in the isolated Lean 4.19.0 environment:
-- `cd lean && lake build` — PASS.
-- Build completed successfully with the pinned compiler; no Mathlib or external Lake dependency was resolved.
+Initial verification note: the first D1 `lake build` invocation was later found to have built no targets (`[0/0]`), so that earlier result did not establish module compilation. During D2 validation this was corrected: malformed line endings and top-level doc-comment delimiters in the D1 files were fixed, the missing atom-count boundary lemmas and non-decidable function-equality examples were repaired, and `lean_lib ArtMatEngine` was marked `@[default_target]`.
 
-D1 closes only the formal project and definition gate. The bounded distributive lattice and Heyting-adjunction proofs (D2), atom-count characterization (D3), Section 2/3 port (D4), and offline/toolchain proof workflow (D5) remain open. No D2/D3 theorem is claimed by this build.
+Corrected D1 verification, on the full tree that also contains D2:
+- `cd lean && lake clean && lake build` — PASS; Lean compiled `FiniteHeyting`, `ImplicitOperations`, `D1Examples`, `D2Laws`, `D2Examples`, and the root `ArtMatEngine` module.
+- Pinned compiler: Lean 4.19.0; no external Lake packages or Mathlib.
+
+D1's definitions and boundary examples are now verified by actual compilation. The corrected D2 proof gate is recorded below. D3 (atom-count characterization), D4 (Section 2/3 port) and D5 (offline/toolchain workflow hardening) remain open.
+
+
+## Verification record — 27 December 2026 (D2)
+
+D2 is implemented in `lean/ArtMatEngine/D2Laws.lean` and its concrete A_3 instantiations in `lean/ArtMatEngine/D2Examples.lean`. The library is the explicit Lake default target, so the clean default build compiles the complete imported library.
+
+Kernel-checked results for arbitrary `n` and all `x y z : A n`:
+- `le_refl`, `le_antisymm`, `le_trans`.
+- Meet/join associativity, commutativity, idempotence and absorption.
+- Both distributive laws.
+- Bottom/top identities and lower/upper bound laws.
+- `le_meet_iff` and `join_le_iff` (GLB/LUB characterizations).
+- `heyting_adjunction`: `le (meet x z) y ↔ le z (implication x y)`.
+
+Verification in the isolated pinned Lean 4.19.0 environment:
+- `cd lean && lake clean && lake build` — PASS; all six `.olean` modules generated.
+- A separate `#print axioms` audit reports `[propext, Quot.sound]` for the Heyting adjunction and lattice equation theorems; no `Classical.choice` dependency remains.
+- Source scan — no `sorry`, `admit` or user-declared `axiom`.
+- Lake manifest contains no external packages; no Mathlib dependency.
+
+This closes D2 for the encoded A_n model. D3 remains open: the general atom-count characterization of `f_{k,n}` must be proved separately.

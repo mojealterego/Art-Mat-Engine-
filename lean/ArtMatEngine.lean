@@ -1,3 +1,5 @@
 import ArtMatEngine.FiniteHeyting
 import ArtMatEngine.ImplicitOperations
 import ArtMatEngine.D1Examples
+import ArtMatEngine.D2Laws
+import ArtMatEngine.D2Examples

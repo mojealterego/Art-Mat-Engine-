@@ -7,7 +7,7 @@ This directory is a dependency-free Lean 4 project. It pins `leanprover/lean4:v4
 From this directory:
 
 ```sh
-lake build
+lake clean && lake build
 ```
 
 ## Encoding
@@ -16,4 +16,4 @@ lake build
 
 The module defines the order, meet, join, Heyting implication and negation. `ImplicitOperations` defines the source parameter guard and total interpretation of `f_{k,n}`; the mathematical family is used under `n ≥ 3` and `1 ≤ k < n`.
 
-D1 supplies the formal definitions and elementary carrier/order sanity results. General lattice identities, Heyting adjunction and the atom-count theorem remain D2/D3 proof obligations; they are not claimed here.
+D1 supplies the formal definitions, the recursive atom-count boundary lemmas and elementary carrier/order sanity results. D2 proves the partial-order laws, all bounded distributive lattice equations, the greatest-lower-bound/least-upper-bound characterizations and Heyting adjunction. D3's atom-count characterization of `f_{k,n}` remains open.

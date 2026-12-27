@@ -15,9 +15,11 @@ example : atomCount 3 pair01 = 2 := by
   decide
 
 example : fKn 1 (some singleton0) = top := by
-  decide
+  simp [fKn, singleton0, atomCount, top]
 
 example : fKn 1 (some pair01) = e := by
+  apply congrArg some
+  funext i
   rfl
 
 example : fKn 1 (bottom : A 3) = top := by
