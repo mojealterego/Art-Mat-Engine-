@@ -1,4 +1,4 @@
-# Lean 4 formalization — D1
+# Lean 4 formalization — D1–D3
 
 ## Scope
 
@@ -40,4 +40,29 @@ The Heyting proof splits the fresh top and powerset cases. On the nontrivial pow
 
 ## Reproduction
 
-From `lean/`, run `lake clean && lake build`. The library is marked as Lake's default target so this command compiles all Lean modules rather than an empty target set. Toolchain: `leanprover/lean4:v4.19.0`. The Lake manifest has no external packages; Mathlib is not used. After build, all six library modules under `ArtMatEngine` have generated `.olean` files.
+From `lean/`, run `lake clean && lake build`. The library is marked as Lake's default target so this command compiles all Lean modules rather than an empty target set. Toolchain: `leanprover/lean4:v4.19.0`. The Lake manifest has no external packages; Mathlib is not used. After build, all eight library modules under `ArtMatEngine` have generated `.olean` files.
+
+
+## D3 — atom-count characterization of the implicit operations
+
+\`lean/ArtMatEngine/D3Laws.lean\` closes the atom-count proof obligation for the encoded finite model. The proofs are parameterized by arbitrary \`n\`, \`k\`, and characteristic functions; the paper's intended parameter range remains \`validParameters n k := 3 ≤ n ∧ 1 ≤ k ∧ k < n\`.
+
+### Atom-count lemmas
+
+- \`atomCount_le_size\`: every subset contains at most \`n\` atoms.
+- \`atomCount_eq_zero_iff\`: count zero iff the characteristic function is \`emptyBits\`.
+- \`atomCount_eq_size_iff\`: count \`n\` iff the characteristic function is \`fullBits\`.
+
+The latter two are proved by induction over \`Fin n\` and function extensionality, not by finite enumeration.
+
+### Exact operation classification
+
+- \`fKn_subset_eq_top_iff\`: for \`some bits\`, the result is TOP iff the atom count is at most \`k\` or equals \`n\` (the full-subset boundary).
+- \`fKn_subset_eq_e_iff\`: for \`some bits\`, the result is \`e\` iff \`k < atomCount n bits\` and the count is strictly below \`n\`.
+- \`fKn_eq_top_iff\`: the full-carrier statement additionally includes the fresh TOP input.
+- \`fKn_eq_e_iff\`: the full-carrier statement requires a powerset input with count strictly between \`k\` and \`n\`.
+- \`fKn_intermediate_characterization\`: under the source parameter guard and \`0 < count < n\`, the two output equivalences reduce exactly to \`count ≤ k\` versus \`k < count\`. Since the count is integral, the upper case is the paper's \`k+1\`-or-more branch.
+
+These statements keep the three distinguished inputs distinct: bottom (empty subset), \`e\` (full subset), and fresh \`top\`. Existing simp theorems retain their separate values under \`fKn\`.
+
+\`D3Examples.lean\` checks the generic statements at \`A_3\`, the \`k=1\` singleton/two-atom split, and all three distinguished boundary values. The proof is compiled by the default Lake target. The D3 build uses Lean's core only; no Mathlib or external Lake dependency is introduced.

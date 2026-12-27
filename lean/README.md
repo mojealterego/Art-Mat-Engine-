@@ -16,4 +16,4 @@ lake clean && lake build
 
 The module defines the order, meet, join, Heyting implication and negation. `ImplicitOperations` defines the source parameter guard and total interpretation of `f_{k,n}`; the mathematical family is used under `n ≥ 3` and `1 ≤ k < n`.
 
-D1 supplies the formal definitions, the recursive atom-count boundary lemmas and elementary carrier/order sanity results. D2 proves the partial-order laws, all bounded distributive lattice equations, the greatest-lower-bound/least-upper-bound characterizations and Heyting adjunction. D3's atom-count characterization of `f_{k,n}` remains open.
+D1 supplies the formal definitions, the recursive atom-count boundary lemmas and elementary carrier/order sanity results. D2 proves the partial-order laws, all bounded distributive lattice equations, the greatest-lower-bound/least-upper-bound characterizations and Heyting adjunction. D3 proves the atom-count characterization of `f_{k,n}` for every carrier element: `fKn_eq_top_iff`, `fKn_eq_e_iff`, and the equivalent threshold split on proper nonempty subsets. It also proves the exact zero/full atom-count characterizations and includes A_3 instances.

@@ -30,7 +30,7 @@
 
 - [x] D1. Create a Lean 4 project with definitions of A_n, Heyting operations and f(k,n).
 - [x] D2. Prove bounded distributive lattice laws and Heyting adjunction.
-- [ ] D3. Prove the atom-count characterization of f(k,n) for the finite model.
+- [x] D3. Prove the atom-count characterization of f(k,n) for the finite model.
 - [ ] D4. Port the Section 2 counterexample and Section 3 metatheorems where feasible.
 - [ ] D5. Pin compiler/toolchain versions and run proofs offline.
 
@@ -183,3 +183,32 @@ The remaining Track A acceptance gates were implemented and verified on the exis
 - The six focused A5–A7 tests pass separately.
 
 All Track A checkboxes A1–A7 are now closed. A5 uses deterministic property-based generation so runs are reproducible and remain offline; it is not presented as a statistical proof for arbitrary carriers. A6 and C3 retain explicit exponential-search limits.
+
+
+## Verification record — 27 December 2026 (D3)
+
+D3 was implemented on the existing \`main\` baseline \`2ac58a26f11a3df3785546dd39c1f5ce6cb366a9\`. The proof is in \`lean/ArtMatEngine/D3Laws.lean\`; concrete A_3 instances are in \`D3Examples.lean\`.
+
+Kernel-checked results, for arbitrary natural \`n\` and \`k\` and every \`bits : Fin n → Bool\`:
+- \`atomCount_le_size\`: the number of selected atoms is at most \`n\`.
+- \`atomCount_eq_zero_iff\`: count zero iff the characteristic function is \`emptyBits\`.
+- \`atomCount_eq_size_iff\`: count \`n\` iff the characteristic function is \`fullBits\`.
+- \`fKn_subset_eq_top_iff\`: for a powerset input, TOP iff its atom count is at most \`k\` or equals \`n\`.
+- \`fKn_subset_eq_e_iff\`: for a powerset input, \`e\` iff \`k < count < n\`.
+- \`fKn_eq_top_iff\` and \`fKn_eq_e_iff\`: complete characterizations for every element of \`A n\`, including the fresh TOP input.
+- \`fKn_intermediate_characterization\`: under the source guard \`validParameters n k\` and \`0 < count < n\`, the split is exactly \`count ≤ k\` versus \`k < count\` (equivalently at least \`k+1\`).
+
+The full-carrier statements explicitly preserve the distinction between the empty subset, the full subset \`e\`, and the fresh greatest element \`top\`. The empty/full boundary equivalences are proved by induction over \`Fin n\`, not by finite carrier enumeration.
+
+Verification on the exact candidate tree:
+- \`cd lean && lake clean && lake build\` — PASS; the default target compiled the complete library, including \`D3Laws\` and \`D3Examples\`, with pinned Lean 4.19.0.
+- \`#print axioms\` audit — PASS; no \`Classical.choice\` dependency in any D3 theorem. Dependencies are only Lean's standard \`propext\` and \`Quot.sound\` (the parameter-guarded intermediate theorem reports \`propext\` only).
+- Lean source scan — PASS; no \`sorry\`, \`admit\` or user-declared \`axiom\`.
+- \`python -m pip install -e . ruff\` — PASS.
+- \`python -m ruff check src tests\` — PASS.
+- \`python -m ruff format --check src tests\` — PASS (22 files).
+- \`python -m compileall -q src tests\` — PASS.
+- \`python -m unittest discover -s tests -v\` — PASS, 71 tests.
+
+D3 closes the atom-count characterization for the repository's encoded finite \`A_n\` model. It does not claim a formalization of the addendum's class-level Beth-companion or other arbitrary-algebra metatheorems. D4 and D5 remain open.
+

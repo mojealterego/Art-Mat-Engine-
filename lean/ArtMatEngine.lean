@@ -3,3 +3,5 @@ import ArtMatEngine.ImplicitOperations
 import ArtMatEngine.D1Examples
 import ArtMatEngine.D2Laws
 import ArtMatEngine.D2Examples
+import ArtMatEngine.D3Laws
+import ArtMatEngine.D3Examples

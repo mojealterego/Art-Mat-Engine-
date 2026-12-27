@@ -44,7 +44,7 @@ For A_n, the special element TOP is strictly greater than every subset, includin
 
 ## Lean 4 formalization
 
-A dependency-free Lean 4 project now lives in `lean/`. It pins `leanprover/lean4:v4.19.0` and defines the carrier A_n, its order, meet, join, Heyting implication, negation, and the finite family f_{k,n}. D2 proves the bounded distributive lattice laws and Heyting adjunction for every n. Reproduce the full library build with `cd lean && lake clean && lake build`. The proof scope and remaining D3–D5 obligations are documented in `docs/research/lean-formalization.md`.
+A dependency-free Lean 4 project now lives in `lean/`. It pins `leanprover/lean4:v4.19.0` and defines the carrier A_n, its order, meet, join, Heyting implication, negation, and the finite family f_{k,n}. D2 proves the bounded distributive lattice laws and Heyting adjunction for every n. Reproduce the full library build with `cd lean && lake clean && lake build`. The proof scope and remaining D4–D5 obligations are documented in `docs/research/lean-formalization.md`.
 
 ## Research source
 
@@ -52,4 +52,4 @@ Luca Carai, Miriam Kurtzhals, Tommaso Moraschini, *An Addendum to “The Theory 
 
 ## Status
 
-The finite Section 2 enumerator and quotient-obstruction certificate are implemented; B4 and B5 are closed. The concrete B_n and L_{F_n} implementation is complete; C2 is closed. C3 verifies finite congruence preservation and extension witnesses for B_3 and B_4. C4 implements finite automorphism, embedding-conjugacy and nontrivial amalgamation witnesses for B_3 and B_4. C5 records the no-simple-Beth-companion contradiction with explicit literature dependencies; the cited arbitrary-class theorems are not independently proved in Python. D1 and D2 now have a pinned, dependency-free Lean 4 project with a clean build that compiles every library module. D2 proves the bounded distributive lattice laws and Heyting adjunction; D3–D5 remain open.
+The finite Section 2 enumerator and quotient-obstruction certificate are implemented; B4 and B5 are closed. The concrete B_n and L_{F_n} implementation is complete; C2 is closed. C3 verifies finite congruence preservation and extension witnesses for B_3 and B_4. C4 implements finite automorphism, embedding-conjugacy and nontrivial amalgamation witnesses for B_3 and B_4. C5 records the no-simple-Beth-companion contradiction with explicit literature dependencies; the cited arbitrary-class theorems are not independently proved in Python. D1–D3 now have a pinned, dependency-free Lean 4 project with a clean build that compiles every library module. D2 proves the bounded distributive lattice laws and Heyting adjunction. D3 proves the exact atom-count characterization of f(k,n) for every carrier element, including the empty/full subsets and the fresh TOP; D4 and D5 remain open.
