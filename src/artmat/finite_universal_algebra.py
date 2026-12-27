@@ -3,11 +3,13 @@
 Operations are total, including nullary operations used for constants.
 Enumeration is exponential and intended for finite research witnesses.
 """
+
 from __future__ import annotations
 
+from collections.abc import Callable, Hashable, Iterable
 from dataclasses import dataclass
 from itertools import permutations, product
-from typing import Callable, Hashable, Iterable, TypeAlias
+from typing import TypeAlias
 
 Element: TypeAlias = Hashable
 Block: TypeAlias = frozenset[Element]
@@ -33,8 +35,7 @@ class FiniteOperation:
     def apply(self, arguments: tuple[Element, ...]) -> Element:
         if len(arguments) != self.arity:
             raise ValueError(
-                f"Operation {self.name!r} expects {self.arity} arguments, "
-                f"received {len(arguments)}"
+                f"Operation {self.name!r} expects {self.arity} arguments, received {len(arguments)}"
             )
         return self.evaluator(tuple(arguments))
 
@@ -43,7 +44,7 @@ class FiniteOperation:
 class QuotientResult:
     """A quotient algebra together with its kernel and element projection."""
 
-    algebra: "FiniteAlgebra"
+    algebra: FiniteAlgebra
     congruence: Partition
     projection: tuple[tuple[Element, Block], ...]
 
@@ -58,7 +59,7 @@ class QuotientResult:
 class HomomorphicImage:
     """One isomorphism class of quotients and all kernels producing it."""
 
-    algebra: "FiniteAlgebra"
+    algebra: FiniteAlgebra
     kernels: tuple[Partition, ...]
 
 
@@ -112,8 +113,7 @@ class FiniteAlgebra:
         operation = self.operation(name)
         if len(arguments) != operation.arity:
             raise ValueError(
-                f"Operation {name!r} expects {operation.arity} arguments, "
-                f"received {len(arguments)}"
+                f"Operation {name!r} expects {operation.arity} arguments, received {len(arguments)}"
             )
         if any(argument not in self.carrier for argument in arguments):
             raise ValueError("An operation argument is outside the algebra carrier")
@@ -156,7 +156,7 @@ class FiniteAlgebra:
                 return frozenset(current)
             current = expanded
 
-    def subalgebra(self, subset: Iterable[Element]) -> "FiniteAlgebra":
+    def subalgebra(self, subset: Iterable[Element]) -> FiniteAlgebra:
         """Return the induced subalgebra on a closed, non-empty subset."""
         carrier = self._ordered_subset(subset)
         return FiniteAlgebra(carrier, self.operations)
@@ -166,11 +166,7 @@ class FiniteAlgebra:
         count = len(self.carrier)
         results: list[frozenset[Element]] = []
         for mask in range(1, 1 << count):
-            subset = frozenset(
-                self.carrier[index]
-                for index in range(count)
-                if mask & (1 << index)
-            )
+            subset = frozenset(self.carrier[index] for index in range(count) if mask & (1 << index))
             if self.is_subalgebra(subset):
                 results.append(subset)
         return tuple(results)
@@ -222,8 +218,7 @@ class FiniteAlgebra:
             return False
         block_of = {element: block for block in blocks for element in block}
         ordered_blocks = tuple(
-            tuple(element for element in carrier if element in block)
-            for block in blocks
+            tuple(element for element in carrier if element in block) for block in blocks
         )
 
         for operation in self.operations:
@@ -264,6 +259,7 @@ class FiniteAlgebra:
 
         quotient_operations: list[FiniteOperation] = []
         for operation in self.operations:
+
             def evaluator(
                 arguments: tuple[Element, ...],
                 *,
@@ -273,9 +269,7 @@ class FiniteAlgebra:
                 result = operation.apply(representatives)
                 return block_of[result]
 
-            quotient_operations.append(
-                FiniteOperation(operation.name, operation.arity, evaluator)
-            )
+            quotient_operations.append(FiniteOperation(operation.name, operation.arity, evaluator))
 
         quotient_algebra = FiniteAlgebra(ordered_blocks, tuple(quotient_operations))
         projection = tuple((element, block_of[element]) for element in self.carrier)
@@ -337,6 +331,5 @@ class FiniteAlgebra:
                 images[key] = (quotient.algebra, [])
             images[key][1].append(quotient.congruence)
         return tuple(
-            HomomorphicImage(algebra, tuple(kernels))
-            for algebra, kernels in images.values()
+            HomomorphicImage(algebra, tuple(kernels)) for algebra, kernels in images.values()
         )

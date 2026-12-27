@@ -5,13 +5,14 @@ witnesses. A combinatorial witness constructor avoids exponential blind
 search for larger finite carriers; a separate exhaustive oracle is provided
 for small carriers and is used as an independent regression check.
 """
+
 from __future__ import annotations
 
+from collections.abc import Iterable
 from dataclasses import dataclass
 from itertools import product
-from typing import Iterable
 
-from .heyting import FiniteHeytingAlgebra, HeytingElement, TOP
+from .heyting import TOP, FiniteHeytingAlgebra, HeytingElement
 from .implicit_operations import implicit_operation_f_kn
 
 
@@ -32,9 +33,7 @@ class PhiWitness:
     z_values_by_m: tuple[tuple[int, tuple[HeytingElement, ...]], ...]
 
 
-def _validate_parameters(
-    algebra: FiniteHeytingAlgebra, m: int
-) -> None:
+def _validate_parameters(algebra: FiniteHeytingAlgebra, m: int) -> None:
     n = len(algebra.atoms)
     if n < 3:
         raise ValueError("The paper's pp formula family requires n >= 3")
@@ -70,7 +69,7 @@ def evaluate_psi(
     zs = tuple(z_values)
     n = len(algebra.atoms)
     if len(zs) != n + 1:
-        raise ValueError(f"psi_{m,n} requires exactly {n + 1} witness elements")
+        raise ValueError(f"psi_{m, n} requires exactly {n + 1} witness elements")
     for value in zs:
         _require_element(algebra, value)
 
@@ -176,9 +175,7 @@ def _construct_psi_witness(
     if output is None:
         raise AssertionError("The constructed tuple does not satisfy the pp formula")
     if output != target:
-        raise AssertionError(
-            f"Constructed psi witness returned {output!r}, expected {target!r}"
-        )
+        raise AssertionError(f"Constructed psi witness returned {output!r}, expected {target!r}")
     return PsiWitness(output=output, z_values=tuple(zs))
 
 
@@ -194,7 +191,6 @@ def psi_witnesses(
     """
     _validate_parameters(algebra, m)
     _require_element(algebra, x)
-    n = len(algebra.atoms)
     e = algebra.e
 
     if x is TOP or x == algebra.bottom or x == e:
@@ -233,10 +229,7 @@ def phi_formula_outputs(
         raise ValueError(f"k must satisfy 1 <= k <= {n - 1}")
     _require_element(algebra, x)
 
-    per_m = tuple(
-        tuple(psi_possible_outputs(algebra, m, x))
-        for m in range(1, k + 1)
-    )
+    per_m = tuple(tuple(psi_possible_outputs(algebra, m, x)) for m in range(1, k + 1))
     outputs: set[HeytingElement] = set()
     for selected in product(*per_m):
         y = algebra.bottom
@@ -266,8 +259,7 @@ def build_phi_witness(
                 output=y,
                 w_values=tuple(witness.output for witness in selected),
                 z_values_by_m=tuple(
-                    (m, witness.z_values)
-                    for m, witness in enumerate(selected, start=1)
+                    (m, witness.z_values) for m, witness in enumerate(selected, start=1)
                 ),
             )
             validate_phi_witness(algebra, k, x, result)
@@ -323,8 +315,7 @@ def enumerate_psi_outputs_exhaustive(
     estimated = len(eligible) ** (len(algebra.atoms) + 1)
     if estimated > max_assignments:
         raise ValueError(
-            f"Exhaustive psi search needs {estimated} assignments; "
-            f"limit is {max_assignments}"
+            f"Exhaustive psi search needs {estimated} assignments; limit is {max_assignments}"
         )
 
     outputs: set[HeytingElement] = set()
@@ -351,9 +342,7 @@ def proposition_3_7_outputs(
     return frozenset((TOP if len(algebra.atoms_below(x)) <= k else algebra.e,))
 
 
-def validate_phi_characterization(
-    algebra: FiniteHeytingAlgebra, k: int
-) -> None:
+def validate_phi_characterization(algebra: FiniteHeytingAlgebra, k: int) -> None:
     """Compare the executable pp formula with Proposition 3.7 for all x."""
     for x in algebra.elements:
         actual = phi_formula_outputs(algebra, k, x)

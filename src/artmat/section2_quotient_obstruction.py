@@ -4,6 +4,7 @@ This module checks the concrete algebraic premises used in the paper's
 contradiction argument. The use of pp-formula preservation under subalgebras
 is a mathematical inference rule, not a finite-model theorem proved here.
 """
+
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -56,12 +57,8 @@ class Section2QuotientObstruction:
             raise AssertionError("The quotient collapsed its bounded endpoints")
         if self.diamond_witness_class != self.top_class:
             raise AssertionError("The claimed pp witness does not represent top")
-        witness_left = self.quotient_result.algebra.apply(
-            "plus", self.zero_class, self.top_class
-        )
-        witness_right = self.quotient_result.algebra.apply(
-            "diamond", self.diamond_witness_class
-        )
+        witness_left = self.quotient_result.algebra.apply("plus", self.zero_class, self.top_class)
+        witness_right = self.quotient_result.algebra.apply("diamond", self.diamond_witness_class)
         if witness_left != witness_right or witness_left != self.pp_defined_output:
             raise AssertionError("The stored existential witness does not satisfy phi")
         if self.pp_outputs_at_zero != frozenset({self.pp_defined_output}):
@@ -69,20 +66,17 @@ class Section2QuotientObstruction:
         if self.pp_defined_output != self.top_class:
             raise AssertionError("The quotient pp formula does not return the top class")
         if self.inherited_operation_output == self.pp_defined_output:
-            raise AssertionError(
-                "The pp-defined and inherited operations unexpectedly agree"
-            )
+            raise AssertionError("The pp-defined and inherited operations unexpectedly agree")
         if len(self.pp_outputs_by_input) != len(self.quotient_result.algebra.carrier):
             raise AssertionError("The pp formula is not total on the quotient")
         for value, expected in self.pp_outputs_by_input:
             actual = pp_outputs(self.quotient_result.algebra, value)
             if actual != frozenset({expected}):
-                raise AssertionError(
-                    "The pp formula is not uniquely defined on the quotient"
-                )
-        if self.quotient_result.algebra.apply(
-            "implicit_f", self.zero_class
-        ) != self.inherited_operation_output:
+                raise AssertionError("The pp formula is not uniquely defined on the quotient")
+        if (
+            self.quotient_result.algebra.apply("implicit_f", self.zero_class)
+            != self.inherited_operation_output
+        ):
             raise AssertionError("The quotient operation is not induced as expected")
 
 

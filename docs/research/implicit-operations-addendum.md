@@ -91,7 +91,7 @@ The test module `tests/test_section2_quotient_obstruction.py` checks:
 - at [0], the pp value is [1], while the induced operation value is [a3];
 - invalid pp-formula inputs fail closed.
 
-The finite code verifies the concrete witness and the contradiction's algebraic premises. The general preservation principle for existential-positive formulas is used as the mathematical inference in the paper; it is not claimed to have been independently machine-proved here. B4 remains unchecked in the roadmap until the repository's exact Python test suite is executed against the committed runtime, not only the isolated finite witness.
+The finite code verifies the concrete witness and the contradiction's algebraic premises. The general preservation principle for existential-positive formulas is used as the mathematical inference in the paper; it is not claimed to have been independently machine-proved here. The exact full-repository test suite passed 46/46 tests on the verified checkout, closing the finite B4 implementation gate. The general preservation argument remains a mathematical inference from the paper, not an independently machine-proved theorem.
 
 ## Section 2 — negative regression suite (B5 implementation)
 
@@ -104,7 +104,7 @@ The regression suite is in `tests/test_section2_implicit_regressions.py`. It pro
 
 These are deliberately negative tests: they fail if code equates implicit definability with congruence preservation or silently treats theta as a congruence of the whole A. The tests do not claim that every implicitly defined operation fails congruence preservation; they lock down this specific counterexample.
 
-The implementation and a separate independent finite Python witness check are committed. The exact repository command `python -m unittest discover -s tests -v` has not been executed against a local checkout because the runtime could not resolve GitHub's download host. Therefore B5 remains unchecked until that command is run in a network-enabled or locally provisioned checkout.
+The implementation and a separate independent finite Python witness check are committed. The exact repository command `python -m unittest discover -s tests -v` was executed on the full isolated checkout and passed all 46 tests. B5's finite implementation and repository-level verification gate are complete. The test claims remain scoped to this concrete counterexample and do not generalize to every implicitly defined operation.
 
 ## Section 3 — encoded pp formulas and Proposition 3.7 (C1)
 
@@ -153,7 +153,7 @@ Implementation: `src/artmat/expanded_algebras.py`.
 
 The test module `tests/test_expanded_algebras.py` checks the exact symbol set, arities, unchanged carrier, preservation of the Heyting reduct, totality and closure of every added operation, agreement with f_{k,n} for every k and every element in A_3, A_4 and A_5, boundary cases, and invalid inputs. The language signature itself is checked for n = 3 through 7.
 
-Verification status for this change: the C2-specific isolated runner passed 8/8 tests and `python -m compileall` passed. The runner used a local isolated harness with interface-compatible finite-algebra dependencies; it was not the exact full repository checkout. A local Git clone was blocked because the environment could not resolve github.com, and Ruff is not installed. Therefore C2 remains unchecked in the roadmap until the exact repository test suite is executed.
+Verification status for this change: all 8 C2-specific tests passed as part of the complete repository suite (46/46). The exact checkout also passed `python -m compileall -q src tests`, `python -m ruff check src tests`, and `python -m ruff format --check src tests`. The full suite was executed in an isolated Python 3.11 environment using the GitHub archive for the verified commit, not on the local container whose DNS cannot resolve github.com. C2's finite implementation gate is complete; the class-level identities for B(n) stated in Proposition 3.10 are not implemented or claimed as proved here.
 
 ## Scope limitations
 

@@ -1,11 +1,17 @@
 import unittest
 
+from artmat.section2_counterexample import (
+    A1,
+    A3,
+    A5,
+    A6,
+    ONE,
+    ZERO,
+    Section2Counterexample,
+)
 from artmat.section2_quotient_obstruction import (
     build_section2_quotient_obstruction,
     pp_outputs,
-)
-from artmat.section2_counterexample import (
-    A1, A3, A5, A6, ONE, ZERO, Section2Counterexample,
 )
 
 

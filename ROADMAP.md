@@ -15,13 +15,13 @@
 - [x] B1. Encode C8, expanded algebra A, and operation tables +, *, Box, Diamond.
 - [x] B2. Enumerate subalgebras, congruences and homomorphic images.
 - [x] B3. Encode phi(x,y) := exists z (x+y=Diamond(z)) and verify unique outputs on A.
-- [ ] B4. Reproduce the quotient obstruction showing the pp expansion is not closed under H.
-- [ ] B5. Add negative regression tests against assuming implicit definability implies congruence preservation.
+- [x] B4. Reproduce the quotient obstruction showing the pp expansion is not closed under H.
+- [x] B5. Add negative regression tests against assuming implicit definability implies congruence preservation.
 
 ## Track C — Section 3 Beth-companion results
 
 - [x] C1. Encode pp formulas phi(k,n) and validate the paper's characterization on A_n.
-- [ ] C2. Represent expanded algebras B_n and language extension L_Fn.
+- [x] C2. Represent expanded algebras B_n and language extension L_Fn.
 - [ ] C3. Implement finite congruence-preservation and extension-witness checks.
 - [ ] C4. Implement finite embedding/amalgamation witnesses and automorphism arguments.
 - [ ] C5. Formalize the no-simple-Beth-companion argument without conflating finite evidence with the general proof.
@@ -34,7 +34,19 @@
 - [ ] D4. Port the Section 2 counterexample and Section 3 metatheorems where feasible.
 - [ ] D5. Pin compiler/toolchain versions and run proofs offline.
 
-> C2 implementation note: `src/artmat/expanded_algebras.py` and `tests/test_expanded_algebras.py` are present. The C2-specific isolated runner passed 8/8 tests, but the checkbox remains open until the exact full-repository suite is executed on a complete checkout.
+## Verification record — 27 December 2026
+
+The full repository was checked out from GitHub commit `e061c7ec7590158f865664971fa1da121de7a0fd` in an isolated Python 3.11 execution environment. After repository-wide Ruff repairs, the exact checkout passed:
+
+- `python -m pip install -e .` — PASS
+- `python -m ruff check src tests` — PASS
+- `python -m ruff format --check src tests` — PASS
+- `python -m compileall -q src tests` — PASS
+- `python -m unittest discover -s tests -v` — PASS, 46 tests
+
+The final lint-clean source and tests are committed in the follow-up verification commit. This evidence closes the finite implementation gates B4, B5 and C2. It does not claim a machine proof of the paper's general model-theoretic results.
+
+
 
 ## Acceptance gates
 

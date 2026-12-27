@@ -1,6 +1,6 @@
 import unittest
 
-from artmat import FiniteHeytingAlgebra, TOP, implicit_operation_f_kn
+from artmat import TOP, FiniteHeytingAlgebra, implicit_operation_f_kn
 from artmat.expanded_algebras import (
     ExpandedHeytingAlgebra,
     LanguageLFN,
@@ -88,14 +88,12 @@ class ExpandedAlgebraTests(unittest.TestCase):
 
     def test_invalid_n_and_indices_are_rejected(self):
         for invalid in (0, 2, True, 3.0):
-            with self.subTest(n=invalid):
-                with self.assertRaises(ValueError):
-                    language_l_fn(invalid)
+            with self.subTest(n=invalid), self.assertRaises(ValueError):
+                language_l_fn(invalid)
         language = language_l_fn(3)
         for invalid in (0, 3, True, 1.5):
-            with self.subTest(k=invalid):
-                with self.assertRaises(ValueError):
-                    language.symbol_for(invalid)
+            with self.subTest(k=invalid), self.assertRaises(ValueError):
+                language.symbol_for(invalid)
         with self.assertRaises(ValueError):
             build_b_n(FiniteHeytingAlgebra(("a", "b")))
 

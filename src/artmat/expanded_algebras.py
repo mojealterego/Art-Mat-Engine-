@@ -5,6 +5,7 @@ For n >= 3, F_n consists of the unary implicit operations f_{k,n}
 {meet, join, implication, 0, 1} with one unary symbol l_f for each member
 of F_n. B_n is the expansion A_n[L_{F_n}] on the unchanged carrier A_n.
 """
+
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -70,8 +71,7 @@ class LanguageLFN:
     @property
     def implicit_symbols(self) -> tuple[OperationSymbol, ...]:
         return tuple(
-            OperationSymbol(f"l_f_{k}_{self.n}", 1, "implicit", k)
-            for k in range(1, self.n)
+            OperationSymbol(f"l_f_{k}_{self.n}", 1, "implicit", k) for k in range(1, self.n)
         )
 
     @property
@@ -184,7 +184,8 @@ def build_b_n(reduct: FiniteHeytingAlgebra) -> ExpandedHeytingAlgebra:
         FiniteOperation("meet", 2, lambda args, algebra=reduct: algebra.meet(args[0], args[1])),
         FiniteOperation("join", 2, lambda args, algebra=reduct: algebra.join(args[0], args[1])),
         FiniteOperation(
-            "implication", 2,
+            "implication",
+            2,
             lambda args, algebra=reduct: algebra.implication(args[0], args[1]),
         ),
         FiniteOperation("zero", 0, lambda _args, algebra=reduct: algebra.bottom),

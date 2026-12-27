@@ -3,13 +3,14 @@
 A_n consists of all subsets of an n-element atom set plus a fresh greatest
 element TOP. The full subset e is the second greatest element, so e != TOP.
 """
+
 from __future__ import annotations
 
+from collections.abc import Hashable
 from dataclasses import dataclass
-from typing import FrozenSet, Hashable, Iterable, TypeAlias
+from typing import TypeAlias
 
 Atom: TypeAlias = Hashable
-HeytingElement: TypeAlias = FrozenSet[Atom] | "_Top"
 
 
 @dataclass(frozen=True, slots=True)
@@ -17,6 +18,7 @@ class _Top:
     """Fresh greatest element, distinct from the full powerset element."""
 
 
+HeytingElement: TypeAlias = frozenset[Atom] | _Top
 TOP = _Top()
 
 
@@ -138,9 +140,7 @@ class FiniteHeytingAlgebra:
                         raise AssertionError("Meet associativity failed")
                     if self.join(self.join(a, b), c) != self.join(a, self.join(b, c)):
                         raise AssertionError("Join associativity failed")
-                    if self.meet(a, self.join(b, c)) != self.join(
-                        self.meet(a, b), self.meet(a, c)
-                    ):
+                    if self.meet(a, self.join(b, c)) != self.join(self.meet(a, b), self.meet(a, c)):
                         raise AssertionError("Distributivity failed")
                 for z in values:
                     lhs = self.leq(self.meet(a, z), b)

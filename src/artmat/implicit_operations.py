@@ -1,7 +1,8 @@
 """Executable finite interpretation of the implicit operations f_{k,n}."""
+
 from __future__ import annotations
 
-from .heyting import FiniteHeytingAlgebra, HeytingElement, TOP
+from .heyting import TOP, FiniteHeytingAlgebra, HeytingElement
 
 
 def implicit_operation_f_kn(

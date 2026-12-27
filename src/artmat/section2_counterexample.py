@@ -2,6 +2,7 @@
 
 The carrier is the eight-element chain 0 < a1 < ... < a6 < 1.
 """
+
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -36,9 +37,7 @@ class Section2Counterexample:
             return A6
         if left == ZERO and right == A3:
             return A5
-        if (left == ZERO and right not in (A3, A6, ONE)) or (
-            left != ZERO and right != A1
-        ):
+        if (left == ZERO and right not in (A3, A6, ONE)) or (left != ZERO and right != A1):
             return A2
         if left != ZERO and right == A1:
             return A1
@@ -96,9 +95,7 @@ class Section2Counterexample:
         """All y satisfying exists z: value + y = Diamond(z)."""
         self._check(value)
         return frozenset(
-            y
-            for y in ELEMENTS
-            if any(self.plus(value, y) == self.diamond(z) for z in ELEMENTS)
+            y for y in ELEMENTS if any(self.plus(value, y) == self.diamond(z) for z in ELEMENTS)
         )
 
     def validate_implicit_operation(self) -> None:
@@ -116,8 +113,11 @@ class Section2Counterexample:
         carrier = SUBALGEBRA_WITHOUT_A4
         for a, b in product(carrier, repeat=2):
             outputs = (
-                self.meet(a, b), self.join(a, b), self.implication(a, b),
-                self.plus(a, b), self.multiply(a, b),
+                self.meet(a, b),
+                self.join(a, b),
+                self.implication(a, b),
+                self.plus(a, b),
+                self.multiply(a, b),
             )
             if any(value not in carrier for value in outputs):
                 raise AssertionError("Binary operation leaves the proposed subalgebra")
@@ -139,8 +139,13 @@ class Section2Counterexample:
         for a, b in product(carrier, repeat=2):
             for c, d in product(carrier, repeat=2):
                 if equivalent(a, c) and equivalent(b, d):
-                    for operation in (self.meet, self.join, self.implication,
-                                      self.plus, self.multiply):
+                    for operation in (
+                        self.meet,
+                        self.join,
+                        self.implication,
+                        self.plus,
+                        self.multiply,
+                    ):
                         if not equivalent(operation(a, b), operation(c, d)):
                             raise AssertionError("Theta is not compatible with a binary operation")
             if equivalent(a, b):

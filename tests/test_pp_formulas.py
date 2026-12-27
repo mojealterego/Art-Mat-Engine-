@@ -1,6 +1,6 @@
 import unittest
 
-from artmat import FiniteHeytingAlgebra, TOP, implicit_operation_f_kn
+from artmat import TOP, FiniteHeytingAlgebra, implicit_operation_f_kn
 from artmat.pp_formulas import (
     build_phi_witness,
     d_term,
@@ -124,9 +124,7 @@ class Section3PpFormulaTests(unittest.TestCase):
     def test_exhaustive_search_guard(self):
         algebra = FiniteHeytingAlgebra(("a", "b", "c", "d"))
         with self.assertRaises(ValueError):
-            enumerate_psi_outputs_exhaustive(
-                algebra, 1, frozenset({"a"}), max_assignments=100
-            )
+            enumerate_psi_outputs_exhaustive(algebra, 1, frozenset({"a"}), max_assignments=100)
 
 
 if __name__ == "__main__":

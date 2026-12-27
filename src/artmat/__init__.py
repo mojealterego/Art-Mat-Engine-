@@ -13,7 +13,7 @@ from .finite_universal_algebra import (
     HomomorphicImage,
     QuotientResult,
 )
-from .heyting import FiniteHeytingAlgebra, HeytingElement, TOP
+from .heyting import TOP, FiniteHeytingAlgebra, HeytingElement
 from .implicit_operations import implicit_operation_f_kn
 from .pp_formulas import (
     PhiWitness,
@@ -34,30 +34,30 @@ from .section2_quotient_obstruction import (
 )
 
 __all__ = [
+    "TOP",
     "ExpandedHeytingAlgebra",
+    "FiniteAlgebra",
+    "FiniteHeytingAlgebra",
+    "FiniteOperation",
+    "HeytingElement",
+    "HomomorphicImage",
     "LanguageLFN",
     "OperationSymbol",
-    "build_b_n",
-    "language_l_fn",
-    "FiniteAlgebra",
-    "FiniteOperation",
-    "HomomorphicImage",
-    "QuotientResult",
-    "FiniteHeytingAlgebra",
-    "HeytingElement",
-    "TOP",
-    "implicit_operation_f_kn",
     "PhiWitness",
     "PsiWitness",
+    "QuotientResult",
+    "Section2Counterexample",
+    "Section2QuotientObstruction",
+    "build_b_n",
     "build_phi_witness",
+    "build_section2_quotient_obstruction",
     "d_term",
     "enumerate_psi_outputs_exhaustive",
     "evaluate_psi",
+    "implicit_operation_f_kn",
+    "language_l_fn",
     "phi_formula_outputs",
     "psi_possible_outputs",
     "validate_phi_characterization",
     "validate_phi_witness",
-    "Section2Counterexample",
-    "Section2QuotientObstruction",
-    "build_section2_quotient_obstruction",
 ]

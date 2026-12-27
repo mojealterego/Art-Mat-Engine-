@@ -25,8 +25,16 @@ class FiniteUniversalAlgebraTests(unittest.TestCase):
         self.assertEqual(
             {operation.name for operation in self.algebra.operations},
             {
-                "bottom", "top", "constant_a5", "meet", "join",
-                "implication", "plus", "multiply", "box", "diamond",
+                "bottom",
+                "top",
+                "constant_a5",
+                "meet",
+                "join",
+                "implication",
+                "plus",
+                "multiply",
+                "box",
+                "diamond",
             },
         )
         self.assertEqual(self.algebra.generated_subalgebra(()), SUBALGEBRA_WITHOUT_A4)
@@ -52,7 +60,12 @@ class FiniteUniversalAlgebraTests(unittest.TestCase):
         theta = tuple(
             frozenset(block)
             for block in (
-                (ZERO,), (A1,), (A2,), (A3,), (A5,), (A6, ONE),
+                (ZERO,),
+                (A1,),
+                (A2,),
+                (A3,),
+                (A5,),
+                (A6, ONE),
             )
         )
         universal = (SUBALGEBRA_WITHOUT_A4,)
@@ -66,35 +79,30 @@ class FiniteUniversalAlgebraTests(unittest.TestCase):
     def test_quotient_by_theta_is_well_defined_and_projects_a6_to_one(self):
         subalgebra = self.algebra.subalgebra(SUBALGEBRA_WITHOUT_A4)
         theta = (
-            frozenset((ZERO,)), frozenset((A1,)), frozenset((A2,)),
-            frozenset((A3,)), frozenset((A5,)), frozenset((A6, ONE)),
+            frozenset((ZERO,)),
+            frozenset((A1,)),
+            frozenset((A2,)),
+            frozenset((A3,)),
+            frozenset((A5,)),
+            frozenset((A6, ONE)),
         )
         quotient = subalgebra.quotient(theta)
         self.assertEqual(len(quotient.algebra.carrier), 6)
         self.assertEqual(quotient.project(A6), quotient.project(ONE))
         self.assertNotEqual(quotient.project(A5), quotient.project(A6))
         self.assertEqual(
-            quotient.algebra.apply(
-                "plus", quotient.project(ZERO), quotient.project(ONE)
-            ),
+            quotient.algebra.apply("plus", quotient.project(ZERO), quotient.project(ONE)),
             quotient.project(A6),
         )
 
     def test_homomorphic_images_up_to_isomorphism_match_the_claim(self):
-        subalgebra_images = self.algebra.enumerate_homomorphic_images(
-            SUBALGEBRA_WITHOUT_A4
-        )
-        self.assertEqual(
-            {len(image.algebra.carrier) for image in subalgebra_images}, {1, 6, 7}
-        )
+        subalgebra_images = self.algebra.enumerate_homomorphic_images(SUBALGEBRA_WITHOUT_A4)
+        self.assertEqual({len(image.algebra.carrier) for image in subalgebra_images}, {1, 6, 7})
         self.assertEqual(sum(len(image.kernels) for image in subalgebra_images), 3)
 
         algebra_images = self.algebra.enumerate_homomorphic_images()
-        self.assertEqual(
-            {len(image.algebra.carrier) for image in algebra_images}, {1, 8}
-        )
+        self.assertEqual({len(image.algebra.carrier) for image in algebra_images}, {1, 8})
         self.assertEqual(sum(len(image.kernels) for image in algebra_images), 2)
-
 
     def test_canonical_signature_is_invariant_under_renaming(self):
         left = FiniteAlgebra(
@@ -111,7 +119,8 @@ class FiniteUniversalAlgebraTests(unittest.TestCase):
                 FiniteOperation("bottom", 0, lambda _args: "zero"),
                 FiniteOperation("top", 0, lambda _args: "unit"),
                 FiniteOperation(
-                    "meet", 2,
+                    "meet",
+                    2,
                     lambda args: "zero" if "zero" in args else "unit",
                 ),
             ),

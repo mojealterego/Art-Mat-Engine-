@@ -1,7 +1,7 @@
 import unittest
 from itertools import permutations
 
-from artmat import FiniteHeytingAlgebra, TOP, implicit_operation_f_kn
+from artmat import TOP, FiniteHeytingAlgebra, implicit_operation_f_kn
 
 
 class FiniteHeytingAlgebraTests(unittest.TestCase):
@@ -49,8 +49,9 @@ class FiniteHeytingAlgebraTests(unittest.TestCase):
                 for y in algebra.elements:
                     self.assertEqual(auto[algebra.meet(x, y)], algebra.meet(auto[x], auto[y]))
                     self.assertEqual(auto[algebra.join(x, y)], algebra.join(auto[x], auto[y]))
-                    self.assertEqual(auto[algebra.implication(x, y)],
-                                     algebra.implication(auto[x], auto[y]))
+                    self.assertEqual(
+                        auto[algebra.implication(x, y)], algebra.implication(auto[x], auto[y])
+                    )
 
     def test_invalid_inputs(self):
         with self.assertRaises(ValueError):

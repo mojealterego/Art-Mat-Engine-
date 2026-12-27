@@ -28,7 +28,7 @@ python -m unittest discover -s tests -v
 
 The exhaustive finite algorithms are intended for small carriers. Congruence enumeration grows with the Bell numbers, while exact isomorphism canonicalization is factorial in carrier size.
 
-The quotient-obstruction certificate and independent finite witness checks validate the concrete algebraic counterexample. The general preservation principle for existential-positive formulas is used as the mathematical inference in the paper, not claimed as an independently machine-proved theorem. The full repository unittest command still needs execution on a local checkout.
+The quotient-obstruction certificate and independent finite witness checks validate the concrete algebraic counterexample. The general preservation principle for existential-positive formulas is used as the mathematical inference in the paper, not claimed as an independently machine-proved theorem. The complete repository test suite was executed on an isolated checkout derived from commit e061c7ec7590158f865664971fa1da121de7a0fd on 27 December 2026: all 46 tests passed. Ruff lint, Ruff formatting, and compileall also passed.
 
 ## Mathematical convention
 
@@ -40,4 +40,4 @@ Luca Carai, Miriam Kurtzhals, Tommaso Moraschini, *An Addendum to “The Theory 
 
 ## Status
 
-The finite Section 2 enumerator, quotient-obstruction certificate and negative regression tests are implemented. The exact repository test suite still needs to run against the committed runtime before B4 and B5 can be marked complete. The concrete B_n and L_{F_n} implementation has 8 passing C2-specific isolated tests; the exact full-repository test suite remains pending. General Beth-companion metatheorems and Lean 4 proofs remain separate roadmap work.
+The finite Section 2 enumerator, quotient-obstruction certificate and negative regression tests passed the full 46-test repository suite; B4 and B5 are closed. The concrete B_n and L_{F_n} implementation is complete and passed the full suite; C2 is closed. General Beth-companion metatheorems and Lean 4 proofs remain separate roadmap work.

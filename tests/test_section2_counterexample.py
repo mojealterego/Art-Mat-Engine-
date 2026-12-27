@@ -1,7 +1,13 @@
 import unittest
 
 from artmat.section2_counterexample import (
-    A3, A1, A4, A5, A6, ONE, Section2Counterexample,
+    A1,
+    A3,
+    A4,
+    A5,
+    A6,
+    ONE,
+    Section2Counterexample,
 )
 
 
