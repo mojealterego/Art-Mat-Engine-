@@ -6,9 +6,9 @@
 - [x] A2. Implement lattice operations, Heyting implication and negation.
 - [x] A3. Implement finite interpretation of f(k,n).
 - [x] A4. Add exhaustive algebra-law and boundary tests for small n.
-- [ ] A5. Add property-based generation and an independent truth-table oracle.
-- [ ] A6. Add finite congruence enumeration and quotient construction.
-- [ ] A7. Add homomorphism, embedding and automorphism validators.
+- [x] A5. Add property-based generation and an independent truth-table oracle.
+- [x] A6. Add finite congruence enumeration and quotient construction.
+- [x] A7. Add homomorphism, embedding and automorphism validators.
 
 ## Track B — Section 2 counterexample
 
@@ -151,3 +151,35 @@ Verification in the isolated pinned Lean 4.19.0 environment:
 - Lake manifest contains no external packages; no Mathlib dependency.
 
 This closes D2 for the encoded A_n model. D3 remains open: the general atom-count characterization of `f_{k,n}` must be proved separately.
+
+
+## Verification record — 27 December 2026 (A5–A7)
+
+The remaining Track A acceptance gates were implemented and verified on the existing `main` branch from baseline `cb6a0620db566014e91b95313cdff4b3fbbfb46a`. Existing finite algorithms were retained where correct; the missing independent evidence, computational guard and public validator APIs were added.
+
+### A5 — generated properties and independent truth-table oracle
+- Added `tests/test_track_a_acceptance.py` with deterministic generation using `random.Random(0xA57A7)`; no third-party property-testing dependency is required.
+- 120 generated A_n models with n in 1..6 and independently shuffled atom labels.
+- 1,680 generated operand pairs compare order, meet, join and implication against an independent integer-bitmask model. Implication is computed by enumerating every candidate z and selecting the unique greatest element satisfying `x meet z <= y`; the oracle does not call production algebra methods.
+- 1,200 generated triples independently check the Heyting adjunction.
+- All ordered implication pairs are exhaustively checked for A_1 through A_4.
+
+### A6 — congruences, quotients and resource guard
+- Added exact `bell_number` preflight calculation and `max_partitions` to `FiniteAlgebra.enumerate_congruences` and `enumerate_homomorphic_images`. The default limit is 250,000 candidates; the caller must explicitly pass `None` to opt out. The guard executes before partition generation.
+- Added independent restricted-growth-string partition generation and a pairwise operation-compatibility oracle in tests. Generated three finite algebras are compared against the production congruence enumerator.
+- Every accepted congruence is used to construct a quotient; tests verify projection surjectivity and preservation of every operation, including nullary constants, across every carrier tuple.
+- Invalid limits and over-limit searches fail closed before enumeration.
+
+### A7 — public map validators
+- Added and exported `validate_homomorphism`, `validate_embedding` and `validate_automorphism` in `artmat.finite_universal_algebra`.
+- Each validator requires a total mapping with the exact source domain, matching operation-name/arity signatures, target-carrier images and preservation of every operation including constants. Embeddings additionally require injectivity; automorphisms additionally require surjectivity. Invalid arguments raise `TypeError` or `ValueError` with a diagnostic.
+- Existing C4 automorphism/embedding constructors now delegate to these shared validators rather than duplicating the complete-signature checks.
+
+### Verification
+- `python -m ruff check src tests` — PASS.
+- `python -m ruff format --check src tests` — PASS.
+- `python -m compileall -q src tests` — PASS.
+- `python -m unittest discover -s tests -v` — PASS, 71 tests.
+- The six focused A5–A7 tests pass separately.
+
+All Track A checkboxes A1–A7 are now closed. A5 uses deterministic property-based generation so runs are reproducible and remain offline; it is not presented as a statistical proof for arbitrary carriers. A6 and C3 retain explicit exponential-search limits.

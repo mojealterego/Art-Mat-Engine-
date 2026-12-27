@@ -6,7 +6,7 @@ Enumeration is exponential and intended for finite research witnesses.
 
 from __future__ import annotations
 
-from collections.abc import Callable, Hashable, Iterable
+from collections.abc import Callable, Hashable, Iterable, Mapping
 from dataclasses import dataclass
 from itertools import permutations, product
 from typing import TypeAlias
@@ -61,6 +61,27 @@ class HomomorphicImage:
 
     algebra: FiniteAlgebra
     kernels: tuple[Partition, ...]
+
+
+def bell_number(size: int) -> int:
+    """Return the Bell number B_size, the exact number of set partitions."""
+    if not isinstance(size, int) or isinstance(size, bool) or size < 0:
+        raise ValueError("Partition size must be a non-negative integer")
+    values = [1]
+    for index in range(size):
+        values.append(sum(_binomial(index, k) * values[k] for k in range(index + 1)))
+    return values[size]
+
+
+def _binomial(n: int, k: int) -> int:
+    """Exact small-integer binomial coefficient without external dependencies."""
+    k = min(k, n - k)
+    numerator = 1
+    denominator = 1
+    for step in range(1, k + 1):
+        numerator *= n - k + step
+        denominator *= step
+    return numerator // denominator
 
 
 @dataclass(frozen=True, slots=True)
@@ -236,10 +257,30 @@ class FiniteAlgebra:
         return True
 
     def enumerate_congruences(
-        self, subset: Iterable[Element] | None = None
+        self,
+        subset: Iterable[Element] | None = None,
+        *,
+        max_partitions: int | None = 250_000,
     ) -> tuple[Partition, ...]:
-        """Enumerate all congruences of the whole algebra or a subalgebra."""
+        """Enumerate congruences after guarding the Bell-number search space.
+
+        The guard is checked before generating any partition. Set
+        ``max_partitions=None`` only when the caller explicitly accepts the
+        exhaustive Bell-number cost.
+        """
         carrier = self._ordered_subset(subset)
+        if max_partitions is not None and (
+            not isinstance(max_partitions, int)
+            or isinstance(max_partitions, bool)
+            or max_partitions < 1
+        ):
+            raise ValueError("max_partitions must be a positive integer or None")
+        candidates = bell_number(len(carrier))
+        if max_partitions is not None and candidates > max_partitions:
+            raise ValueError(
+                f"Congruence enumeration requires {candidates} set partitions; "
+                f"limit is {max_partitions}"
+            )
         return tuple(
             partition
             for partition in self._partitions(carrier)
@@ -319,12 +360,15 @@ class FiniteAlgebra:
         return best
 
     def enumerate_homomorphic_images(
-        self, subset: Iterable[Element] | None = None
+        self,
+        subset: Iterable[Element] | None = None,
+        *,
+        max_partitions: int | None = 250_000,
     ) -> tuple[HomomorphicImage, ...]:
         """Enumerate quotient images up to isomorphism, retaining all kernels."""
         structure = self if subset is None else self.subalgebra(subset)
         images: dict[tuple[object, ...], tuple[FiniteAlgebra, list[Partition]]] = {}
-        for congruence in structure.enumerate_congruences():
+        for congruence in structure.enumerate_congruences(max_partitions=max_partitions):
             quotient = structure.quotient(congruence)
             key = quotient.algebra.canonical_signature()
             if key not in images:
@@ -333,3 +377,74 @@ class FiniteAlgebra:
         return tuple(
             HomomorphicImage(algebra, tuple(kernels)) for algebra, kernels in images.values()
         )
+
+
+def _operation_signature(algebra: FiniteAlgebra) -> dict[str, int]:
+    return {operation.name: operation.arity for operation in algebra.operations}
+
+
+def validate_homomorphism(
+    source: FiniteAlgebra,
+    target: FiniteAlgebra,
+    mapping: Mapping[Element, Element],
+) -> bool:
+    """Validate a total homomorphism for every operation, including constants.
+
+    Raises ``TypeError`` for malformed API arguments and ``ValueError`` when
+    the mapping is incomplete, leaves the target carrier, has a mismatched
+    signature, or fails to preserve an operation. Returns ``True`` on success.
+    """
+    if not isinstance(source, FiniteAlgebra) or not isinstance(target, FiniteAlgebra):
+        raise TypeError("Homomorphism source and target must be FiniteAlgebra instances")
+    if not isinstance(mapping, Mapping):
+        raise TypeError("A homomorphism must be supplied as a mapping")
+    if set(mapping) != set(source.carrier):
+        raise ValueError("A homomorphism must map every source element exactly once")
+    if _operation_signature(source) != _operation_signature(target):
+        raise ValueError("Source and target operation signatures do not match")
+
+    target_carrier = set(target.carrier)
+    images = tuple(mapping[value] for value in source.carrier)
+    try:
+        if any(value not in target_carrier for value in images):
+            raise ValueError("A homomorphism image lies outside the target carrier")
+    except TypeError as exc:
+        raise ValueError("A homomorphism image must be a hashable target element") from exc
+
+    target_operations = {operation.name: operation for operation in target.operations}
+    for operation in source.operations:
+        target_operation = target_operations[operation.name]
+        for arguments in product(source.carrier, repeat=operation.arity):
+            source_result = operation.apply(arguments)
+            target_arguments = tuple(mapping[value] for value in arguments)
+            target_result = target_operation.apply(target_arguments)
+            if mapping[source_result] != target_result:
+                raise ValueError(
+                    f"Mapping does not preserve operation {operation.name!r} "
+                    f"on arguments {arguments!r}"
+                )
+    return True
+
+
+def validate_embedding(
+    source: FiniteAlgebra,
+    target: FiniteAlgebra,
+    mapping: Mapping[Element, Element],
+) -> bool:
+    """Validate an injective homomorphism for the complete finite signature."""
+    validate_homomorphism(source, target, mapping)
+    images = tuple(mapping[value] for value in source.carrier)
+    if len(set(images)) != len(images):
+        raise ValueError("An embedding must be injective")
+    return True
+
+
+def validate_automorphism(
+    algebra: FiniteAlgebra,
+    mapping: Mapping[Element, Element],
+) -> bool:
+    """Validate a bijective endomorphism of a finite algebra."""
+    validate_embedding(algebra, algebra, mapping)
+    if set(mapping.values()) != set(algebra.carrier):
+        raise ValueError("An automorphism must be surjective on the complete carrier")
+    return True

@@ -10,10 +10,15 @@ from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
-from itertools import product
 
 from .expanded_algebras import ExpandedHeytingAlgebra
-from .finite_universal_algebra import Element, FiniteAlgebra, FiniteOperation
+from .finite_universal_algebra import (
+    Element,
+    FiniteAlgebra,
+    FiniteOperation,
+)
+from .finite_universal_algebra import validate_automorphism as validate_finite_automorphism
+from .finite_universal_algebra import validate_embedding as validate_finite_embedding
 from .heyting import TOP, HeytingElement
 
 
@@ -121,6 +126,7 @@ class FiniteAmalgamationWitness:
 
 
 def _signature(algebra: FiniteAlgebra) -> dict[str, int]:
+    """Return the operation-name/arity signature used by trivial witnesses."""
     return {operation.name: operation.arity for operation in algebra.operations}
 
 
@@ -129,46 +135,16 @@ def _validate_embedding(
     target: FiniteAlgebra,
     mapping: Mapping[Element, Element],
 ) -> None:
-    """Validate a total injective homomorphism for the complete signature."""
-    if not isinstance(source, FiniteAlgebra) or not isinstance(target, FiniteAlgebra):
-        raise TypeError("Embedding source and target must be FiniteAlgebra instances")
-    if not isinstance(mapping, Mapping):
-        raise TypeError("An embedding must be supplied as a mapping")
-    if set(mapping) != set(source.carrier):
-        raise ValueError("An embedding must map every source element exactly once")
-    images = tuple(mapping[value] for value in source.carrier)
-    if len(set(images)) != len(images):
-        raise ValueError("An embedding must be injective")
-    if any(value not in target.carrier for value in images):
-        raise ValueError("An embedding image lies outside the target carrier")
-    if _signature(source) != _signature(target):
-        raise ValueError("Source and target operation signatures do not match")
-
-    for operation in source.operations:
-        target_operation = target.operation(operation.name)
-        if operation.arity == 0:
-            source_value = operation.apply(())
-            target_value = target_operation.apply(())
-            if mapping[source_value] != target_value:
-                raise ValueError(f"Embedding does not preserve constant {operation.name!r}")
-            continue
-
-        for arguments in product(source.carrier, repeat=operation.arity):
-            source_output = operation.apply(arguments)
-            target_arguments = tuple(mapping[value] for value in arguments)
-            target_output = target_operation.apply(target_arguments)
-            if mapping[source_output] != target_output:
-                raise ValueError(f"Embedding does not preserve operation {operation.name!r}")
+    """Use the shared public validator for complete-signature embeddings."""
+    validate_finite_embedding(source, target, mapping)
 
 
 def _validate_automorphism(
     expanded: ExpandedHeytingAlgebra,
     mapping: Mapping[HeytingElement, HeytingElement],
 ) -> None:
-    carrier = expanded.carrier
-    if set(mapping) != set(carrier) or set(mapping.values()) != set(carrier):
-        raise ValueError("An automorphism must be a bijection of the complete B_n carrier")
-    _validate_embedding(expanded.structure, expanded.structure, mapping)
+    """Use the shared public validator for B_n automorphisms."""
+    validate_finite_automorphism(expanded.structure, mapping)
 
 
 def _atoms_of_algebra(algebra: FiniteAlgebra) -> tuple[Element, ...]:

@@ -29,6 +29,10 @@ from .finite_universal_algebra import (
     FiniteOperation,
     HomomorphicImage,
     QuotientResult,
+    bell_number,
+    validate_automorphism,
+    validate_embedding,
+    validate_homomorphism,
 )
 from .heyting import TOP, FiniteHeytingAlgebra, HeytingElement
 from .implicit_operations import implicit_operation_f_kn
@@ -84,6 +88,7 @@ __all__ = [
     "Section2Counterexample",
     "Section2QuotientObstruction",
     "TrivialAmalgamationWitness",
+    "bell_number",
     "build_atom_permutation_automorphism",
     "build_b_n",
     "build_embedding_automorphism_witness",
@@ -101,7 +106,10 @@ __all__ = [
     "language_l_fn",
     "phi_formula_outputs",
     "psi_possible_outputs",
+    "validate_automorphism",
+    "validate_embedding",
     "validate_finite_congruence_properties",
+    "validate_homomorphism",
     "validate_phi_characterization",
     "validate_phi_witness",
 ]
