@@ -49,9 +49,18 @@ from .section2_quotient_obstruction import (
     Section2QuotientObstruction,
     build_section2_quotient_obstruction,
 )
+from .simple_beth_companion import (
+    AtomGeneratedSubalgebraWitness,
+    NaturalityContradictionWitness,
+    NoSimpleBethCompanionCertificate,
+    ProofDependency,
+    ProofStep,
+    build_no_simple_beth_companion_certificate,
+)
 
 __all__ = [
     "TOP",
+    "AtomGeneratedSubalgebraWitness",
     "AutomorphismWitness",
     "CongruenceExtensionWitness",
     "CongruencePreservationReport",
@@ -64,8 +73,12 @@ __all__ = [
     "HeytingElement",
     "HomomorphicImage",
     "LanguageLFN",
+    "NaturalityContradictionWitness",
+    "NoSimpleBethCompanionCertificate",
     "OperationSymbol",
     "PhiWitness",
+    "ProofDependency",
+    "ProofStep",
     "PsiWitness",
     "QuotientResult",
     "Section2Counterexample",
@@ -75,6 +88,7 @@ __all__ = [
     "build_b_n",
     "build_embedding_automorphism_witness",
     "build_finite_amalgamation_witness",
+    "build_no_simple_beth_companion_certificate",
     "build_phi_witness",
     "build_pointwise_stabilizer_automorphism",
     "build_section2_quotient_obstruction",

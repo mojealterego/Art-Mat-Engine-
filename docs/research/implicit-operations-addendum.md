@@ -215,9 +215,73 @@ For embedding conjugacy, three ordered pairs of embeddings induced by atom permu
 
 Scope: this verifies the concrete finite constructions for B_3 and B_4 and provides reusable constructors for supplied finite inputs. The two amalgamation branches are represented separately: concrete nontrivial subalgebras of B_n, and one-element trivial algebras. These computations do not prove the arbitrary-n statements of Propositions 3.12–3.13 or the class-level amalgamation property in Proposition 3.20. Theorem 3.9 and the general Beth-companion argument remain paper-level results, not formal proofs produced by this repository.
 
+## Section 3 — conditional proof of the absence of a simple Beth companion (C5)
+
+C5 formalizes the contradiction in the proof of Theorem 3.3 (printed pages 21–22 of the addendum). The proof is deliberately represented as a conditional derivation with an explicit dependency ledger. The finite Python checks do not prove the cited general theorems.
+
+### Finite algebra witness
+
+For n >= 3, fix an atom a of A_n and let not-a be its Heyting negation. The module constructs:
+
+- B_n = A_n[L_{F_n}] using the existing finite expansion;
+- C = Sg_{B_n}(a), checking by closure under the full expanded signature that C has exactly {0,a,not-a,e,1};
+- the Heyting reduct D = C restricted to the base signature, together with an explicit isomorphism D isomorphic to A_2;
+- the A_2 automorphism sigma swapping its two atoms, transported to C and checked against meet, join, implication, zero and one.
+
+The existing Corollary 3.8 evaluator then verifies, for each tested n, the two distinct values:
+
+    ell_{f_1,n}(a) = 1
+    ell_{f_1,n}(not-a) = e
+
+The equality e != 1 is checked in the actual A_n carrier; TOP is a fresh element and is not the full powerset element e.
+
+### Conditional general contradiction
+
+Assume, for contradiction, that V(A_n) has a simple Beth companion.
+
+1. The addendum's Theorem 3.9 supplies B(n) as a Beth companion of V(A_n).
+2. V(A_n) is a variety and hence a quasivariety. Base-paper Theorem 11.7 therefore gives faithful term equivalence, relative to V(A_n), between B(n) and the hypothesized simple Beth companion.
+3. Applying the reverse term translation to the symbol ell_{f_1,n} gives a unary term in the simple companion. Its two required values differ (1 at a and e at not-a), so it is nonconstant.
+4. Base-paper Proposition 10.22(ii) represents this nonconstant term, on the A_2 reduct D, by an extendable pp implicit operation g of V(A_n). The transported values in equation (30) of the addendum require g^D(a)=1 and g^D(not-a)=e.
+5. The automorphism sigma of D swaps a and not-a and fixes 1. By the definition of implicit operation (base-paper Definition 3.5(i)), g is preserved by homomorphisms, including sigma. Thus
+
+       g^D(not-a) = g^D(sigma(a))
+                    = sigma(g^D(a))
+                    = sigma(1)
+                    = 1.
+
+6. This contradicts g^D(not-a)=e because e != 1. Therefore the assumed simple Beth companion cannot exist.
+
+### Implementation
+
+Implementation: src/artmat/simple_beth_companion.py.
+
+- build_no_simple_beth_companion_certificate(n, atom_index=0) builds the finite model and returns a validated proof object.
+- AtomGeneratedSubalgebraWitness stores the five-element carrier, the A_2 reduct isomorphism in both directions, and the transported atom-swap automorphism.
+- NaturalityContradictionWitness stores the operation value required by equation (30) and the incompatible value forced by homomorphism preservation.
+- NoSimpleBethCompanionCertificate stores the eight ordered proof steps and a dependency ledger. Every step is classified as finite_checked, literature_dependency, or logical_inference. The validator rejects missing dependencies, missing/reordered steps, a constant translated term, an invalid automorphism, or a vanished inequality.
+- Public exports are available from artmat: NoSimpleBethCompanionCertificate and build_no_simple_beth_companion_certificate.
+
+The finite tests run for n = 3, 4, 5 and 6. In each model they verify C = {0,a,not-a,e,1}, D isomorphic to A_2, sigma(a)=not-a, sigma(not-a)=a, sigma(e)=e, sigma(1)=1, and the values 1/e that produce the naturality conflict.
+
+### Published dependencies — not machine-proved by this repository
+
+| Dependency ID | Source result | Role in the contradiction |
+|---|---|---|
+| ADDENDUM-CLAIM-3.21 | Addendum, Claim 3.21 | Identifies the atom-generated five-element algebra and its A_2 reduct. |
+| ADDENDUM-COROLLARY-3.8 | Addendum, Corollary 3.8, equations (27), (30) | Supplies the unequal values 1 and e. |
+| ADDENDUM-THEOREM-3.9 | Addendum, Theorem 3.9 | Establishes B(n) as a Beth companion. |
+| BASE-THEOREM-11.7 | The Theory of Implicit Operations, Theorem 11.7 | Gives faithful term equivalence of Beth companions of a quasivariety. |
+| BASE-PROPOSITION-10.22-II | The Theory of Implicit Operations, Proposition 10.22(ii) | Replaces the nonconstant translated term with an extendable pp implicit operation g. |
+| BASE-DEFINITION-3.5-I | The Theory of Implicit Operations, Definition 3.5(i) | Gives preservation of g by the automorphism sigma. |
+
+The base paper is The Theory of Implicit Operations, arXiv:2512.14326v3 (16 December 2025). The cited PDF is available at https://moraschini.github.io/files/submitted/2025-%20The%20theory%20of%20implicit%20operations.pdf. The relevant results are in Theorem 11.7 (printed p. 82) and Proposition 10.22(ii) (printed pp. 68–69).
+
+**Soundness boundary:** the executable certificate proves the finite A_2 witness and checks the algebraic naturality contradiction. It does not formalize Theorem 3.9, Theorem 11.7, Proposition 10.22(ii), or the general theory of Beth companions. The no-simple-Beth-companion conclusion is conditional on those published results, exactly as in the addendum. A Lean 4 proof of the general dependency chain remains outside C5 and belongs to Track D.
+
 ## Scope limitations
 
-This executable finite model is not a machine proof of the paper's general metatheorems. It does not yet prove Beth definability, general amalgamation, or general closure results. A general pp-formula evaluator and Lean 4 proof layer are separate roadmap items.
+This repository's finite models and Python proof certificates are not machine proofs of the paper's general metatheorems. In particular, Theorem 3.9 and the base-paper Beth-companion results used by C5 remain explicit literature dependencies. General Beth definability, general amalgamation, general closure results and Lean 4 formalization remain separate proof obligations.
 
 ## Terminology and soundness rules
 

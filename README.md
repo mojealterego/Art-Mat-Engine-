@@ -16,6 +16,7 @@ A research-grade mathematical engine for finite algebra, implicit operations and
 - Concrete finite expansions B_n = A_n[L_{F_n}] with the exact Heyting signature and every total unary interpretation l_{f_{k,n}}.
 - Finite congruence-preservation checks on every subalgebra of B_3 and B_4, with explicit congruence-extension witnesses into the full A_n reduct.
 - Atom-permutation automorphisms of B_n, pointwise stabilizer automorphisms, conjugacy witnesses for pairs of embeddings, and finite amalgamation witnesses for subalgebra diagrams in B_3 and B_4, including the separate one-element trivial case.
+- A C5 proof-obligation certificate for the no-simple-Beth-companion contradiction, with an explicit A_2 atom-generated subalgebra, the atom-swap naturality conflict, and a separate ledger of published theorem dependencies.
 
 ## Verification
 
@@ -33,7 +34,7 @@ python -m unittest discover -s tests -v
 
 The exhaustive finite algorithms are intended for small carriers. C3 principal-filter congruence enumeration is exhaustive, but its subalgebra search considers every non-empty subset of B_n's carrier; the default 250,000-candidate guard therefore permits B_3 and B_4 and rejects larger searches unless explicitly raised. General congruence, amalgamation and Beth-companion theorems are not proved by these finite checks. The older generic partition and isomorphism enumerators also grow with Bell numbers and factorial carrier size.
 
-The quotient-obstruction certificate and independent finite witness checks validate the concrete algebraic counterexample. The general preservation principle for existential-positive formulas is used as the mathematical inference in the paper, not claimed as an independently machine-proved theorem. The complete repository suite currently contains 57 tests; the exact final commit and all verification commands are recorded in ROADMAP.md.
+The quotient-obstruction certificate and independent finite witness checks validate the concrete algebraic counterexample. The general preservation principle for existential-positive formulas is used as the mathematical inference in the paper, not claimed as an independently machine-proved theorem. The complete repository suite currently contains 65 tests. C5's executable contradiction is conditional on published general results from the addendum and the base paper; the Python certificate checks the finite witnesses and proof-dependency chain, not those external theorems themselves. The exact final commit and verification commands are recorded in ROADMAP.md.
 
 ## Mathematical convention
 
@@ -45,4 +46,4 @@ Luca Carai, Miriam Kurtzhals, Tommaso Moraschini, *An Addendum to “The Theory 
 
 ## Status
 
-The finite Section 2 enumerator and quotient-obstruction certificate are implemented; B4 and B5 are closed. The concrete B_n and L_{F_n} implementation is complete; C2 is closed. C3 verifies finite congruence preservation and extension witnesses for B_3 and B_4. C4 implements finite automorphism, embedding-conjugacy and nontrivial amalgamation witnesses for B_3 and B_4. General Beth-companion metatheorems, class-level amalgamation proofs and Lean 4 formalization remain separate roadmap work.
+The finite Section 2 enumerator and quotient-obstruction certificate are implemented; B4 and B5 are closed. The concrete B_n and L_{F_n} implementation is complete; C2 is closed. C3 verifies finite congruence preservation and extension witnesses for B_3 and B_4. C4 implements finite automorphism, embedding-conjugacy and nontrivial amalgamation witnesses for B_3 and B_4. C5 records the no-simple-Beth-companion contradiction with explicit literature dependencies; the cited arbitrary-class theorems are not independently proved in Python. Lean 4 formalization remains separate roadmap work.
