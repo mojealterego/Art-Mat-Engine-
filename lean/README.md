@@ -27,3 +27,20 @@ D4Examples.lean instantiates the main results. The source-dependent boundary
 is explicit: arbitrary-class Beth companion and variety-theoretic results
 remain literature dependencies, not Lean theorems. See
 docs/research/lean-formalization.md.
+
+
+## Offline verification (D5)
+
+The Lean compiler is pinned to leanprover/lean4:v4.19.0 and
+lake-manifest.json is checked in with no external packages. From the
+repository root, run:
+
+    ./scripts/verify-lean-offline.sh
+
+The script requires Linux unshare support and fails if it cannot disable
+network access. It checks the active compiler version and empty dependency
+manifest, performs lake clean && lake build with networking disabled,
+prints the axiom dependencies of the critical D2/D3/D4 theorems, rejects
+Classical.choice, and scans for sorry, admit and user axioms. Install
+the pinned Lean toolchain before running; the script never downloads a
+toolchain or package while in the offline namespace.

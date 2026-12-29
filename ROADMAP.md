@@ -32,7 +32,7 @@
 - [x] D2. Prove bounded distributive lattice laws and Heyting adjunction.
 - [x] D3. Prove the atom-count characterization of f(k,n) for the finite model.
 - [x] D4. Port the Section 2 counterexample and the feasible Section 3 metatheorems; general model-theoretic results remain explicit literature dependencies.
-- [ ] D5. Pin compiler/toolchain versions and run proofs offline.
+- [x] D5. Pin compiler/toolchain versions and run proofs offline with a checked-in dependency manifest and network-isolated verification script.
 
 ## Verification record — 27 December 2026
 
@@ -272,3 +272,29 @@ docs/research/implicit-operations-addendum.md.
 D4 closes the finite Section 2 port and the explicitly bounded Section 3
 naturality/A2 slice. It does not close D5, and it does not claim a formal
 proof of the cited arbitrary-class metatheorems.
+
+
+## Verification record — 29 December 2026 (D5)
+
+- Lean is pinned by lean/lean-toolchain to leanprover/lean4:v4.19.0.
+- Added lean/lake-manifest.json as a checked-in Lake lock/manifest with
+  an empty package list. The project has no Mathlib or external Lake package.
+- Added scripts/verify-lean-offline.sh. It enters a Linux network namespace
+  with networking disabled, checks the exact active Lean version and
+  manifest, runs lake clean && lake build, audits critical theorem
+  dependencies with #print axioms, rejects Classical.choice, and scans
+  Lean sources for sorry, admit and user-declared axioms.
+- Verified lake clean && lake build inside unshare -n; all project Lean
+  modules compiled successfully without network access.
+- Verified the D2/D3/D4 axiom audit inside the same network-isolated
+  namespace. Lean standard propext and Quot.sound are reported for the
+  existing lattice/carrier theorems; D4 finite-model theorems report
+  propext only. The naturality and conditional obstruction theorems
+  report no axiom dependencies. No Classical.choice was found.
+- The script deliberately fails closed if network namespace isolation is
+  unavailable. It does not silently downgrade an offline proof run to an
+  online build.
+
+D5 closes the compiler pinning and offline proof-runner requirement. The
+offline guarantee applies to the Lean formal verification workflow; Python
+development tooling is not part of this D5 gate.
