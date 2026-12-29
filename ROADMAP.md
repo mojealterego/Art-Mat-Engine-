@@ -31,7 +31,7 @@
 - [x] D1. Create a Lean 4 project with definitions of A_n, Heyting operations and f(k,n).
 - [x] D2. Prove bounded distributive lattice laws and Heyting adjunction.
 - [x] D3. Prove the atom-count characterization of f(k,n) for the finite model.
-- [ ] D4. Port the Section 2 counterexample and Section 3 metatheorems where feasible.
+- [x] D4. Port the Section 2 counterexample and the feasible Section 3 metatheorems; general model-theoretic results remain explicit literature dependencies.
 - [ ] D5. Pin compiler/toolchain versions and run proofs offline.
 
 ## Verification record — 27 December 2026
@@ -129,7 +129,7 @@ Corrected D1 verification, on the full tree that also contains D2:
 - `cd lean && lake clean && lake build` — PASS; Lean compiled `FiniteHeyting`, `ImplicitOperations`, `D1Examples`, `D2Laws`, `D2Examples`, and the root `ArtMatEngine` module.
 - Pinned compiler: Lean 4.19.0; no external Lake packages or Mathlib.
 
-D1's definitions and boundary examples are now verified by actual compilation. The corrected D2 proof gate is recorded below. D3 (atom-count characterization), D4 (Section 2/3 port) and D5 (offline/toolchain workflow hardening) remain open.
+D1's definitions and boundary examples are now verified by actual compilation. The corrected D2 proof gate is recorded below. D3 (atom-count characterization) is closed. D4 (Section 2/3 port) is tracked in its verification record. D5 (offline/toolchain workflow hardening) remains open.
 
 
 ## Verification record — 27 December 2026 (D2)
@@ -210,5 +210,65 @@ Verification on the exact candidate tree:
 - \`python -m compileall -q src tests\` — PASS.
 - \`python -m unittest discover -s tests -v\` — PASS, 71 tests.
 
-D3 closes the atom-count characterization for the repository's encoded finite \`A_n\` model. It does not claim a formalization of the addendum's class-level Beth-companion or other arbitrary-algebra metatheorems. D4 and D5 remain open.
+D3 closes the atom-count characterization for the repository's encoded finite \`A_n\` model. It does not claim a formalization of the addendum's class-level Beth-companion or other arbitrary-algebra metatheorems. D4 is closed by the verification record below; D5 remains open.
 
+
+
+## Verification record — 29 December 2026 (D4)
+
+D4 was implemented on the existing main branch from baseline
+1c9169aa1f99eeee66c684180868c2d3188bde59. No branch was created.
+
+### Section 2 — finite counterexample and quotient obstruction
+
+- Added lean/ArtMatEngine/Section2.lean with the explicit eight-element
+  expanded chain and the exact operation tables for meet, join, implication,
+  plus, multiply, Box and Diamond.
+- Proved that the pp relation exists z, x + y = Diamond z defines one value
+  at every input: a3 at zero and a1 at every nonzero element.
+- Proved closure of C=A\{a4} under the complete expanded signature.
+- Proved theta equivalence, congruence compatibility for every operation
+  restricted to C, and the explicit failure on A after adjoining a4.
+- Added the six-class quotient with a canonical representative selector;
+  proved projection compatibility for all operations on C.
+- Proved totality and uniqueness of the same pp formula on the quotient.
+  At [0], the pp value is [1]=[a6] while the inherited unary operation
+  returns [a3], and those quotient classes are distinct.
+
+### Section 3 — formalizable naturality fragment
+
+- Added lean/ArtMatEngine/Section3.lean with the five-element A2 algebra,
+  its order decision procedure, meet, join and Heyting implication.
+- Proved Heyting adjunction for all 125 triples.
+- Proved the atom-swap map is involutive and preserves the Heyting
+  operations and distinguished constants.
+- Proved the general lemma that a uniquely defined operation whose graph
+  is preserved by a map commutes with that map.
+- Proved the conditional A2 contradiction from the Corollary 3.8 values
+  g(a)=TOP and g(not-a)=e.
+
+The arbitrary-class claims about B(n), CEP/AP, congruence-preserving Beth
+companions and absence of simple Beth companions are not asserted as
+Lean-proved. Their general hypotheses remain explicit literature
+dependencies in docs/research/lean-formalization.md and
+docs/research/implicit-operations-addendum.md.
+
+### Verification
+
+- Pinned Lean 4.19.0; lake clean && lake build — PASS. The default target
+  compiled all 11 project modules, including Section2, Section3,
+  D4Examples and the root import.
+- #print axioms audit — PASS. Section 2 finite theorems and Section 3
+  finite algebra theorems depend only on Lean standard propext;
+  uniquely_defined_operation_commutes and the conditional no-pp theorem
+  report no axiom dependencies. No Classical.choice dependency was found.
+- Lean source scan — PASS; no sorry, admit or user-declared axiom.
+- python -m ruff check src tests — PASS.
+- python -m ruff format --check src tests — PASS (22 files).
+- python -m compileall -q src tests — PASS.
+- python -m unittest discover -s tests -v — PASS, 71 tests.
+- git diff --check — PASS.
+
+D4 closes the finite Section 2 port and the explicitly bounded Section 3
+naturality/A2 slice. It does not close D5, and it does not claim a formal
+proof of the cited arbitrary-class metatheorems.

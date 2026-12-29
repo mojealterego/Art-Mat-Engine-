@@ -5,3 +5,6 @@ import ArtMatEngine.D2Laws
 import ArtMatEngine.D2Examples
 import ArtMatEngine.D3Laws
 import ArtMatEngine.D3Examples
+import ArtMatEngine.Section2
+import ArtMatEngine.Section3
+import ArtMatEngine.D4Examples

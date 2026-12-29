@@ -1,4 +1,4 @@
-# Lean 4 formalization — D1–D3
+# Lean 4 formalization — D1–D4
 
 ## Scope
 
@@ -66,3 +66,78 @@ The latter two are proved by induction over \`Fin n\` and function extensionalit
 These statements keep the three distinguished inputs distinct: bottom (empty subset), \`e\` (full subset), and fresh \`top\`. Existing simp theorems retain their separate values under \`fKn\`.
 
 \`D3Examples.lean\` checks the generic statements at \`A_3\`, the \`k=1\` singleton/two-atom split, and all three distinguished boundary values. The proof is compiled by the default Lake target. The D3 build uses Lean's core only; no Mathlib or external Lake dependency is introduced.
+
+
+## D4 — Section 2 counterexample and feasible Section 3 metatheorems
+
+D4 is implemented in lean/ArtMatEngine/Section2.lean, Section3.lean and
+instantiated by D4Examples.lean. All modules use Lean core and the pinned
+Lean 4.19.0 toolchain.
+
+### Section 2 — eight-element counterexample
+
+S2C8 is an explicit eight-constructor carrier corresponding to
+0,a1,a2,a3,a4,a5,a6,1. The file defines chain meet, join and Heyting
+implication, plus the source operation tables +, *, Box and Diamond, and
+the unary operation induced by the pp relation exists z, x + y = Diamond z.
+
+Kernel-checked results:
+
+- s2_pp_iff_graph and s2_pp_total_unique: the pp formula defines exactly
+  the value a3 at 0 and a1 at every nonzero input.
+- s2_C_is_closed: C=A\{a4} is closed under the named constants and the
+  full expanded signature.
+- s2_theta_is_equivalence: theta identifies exactly a6 and 1.
+- s2_quotient_projection_respects: the six-class projection respects
+  every operation on C.
+- s2_theta_is_congruence_on_C: theta is compatible with every operation
+  when arguments are restricted to C.
+- s2_theta_not_congruence_on_A: adjoining a4 breaks compatibility under
+  multiplication, because a4*a6=1 while a4*1=0.
+- s2_quotient_pp_iff_graph and s2_quotient_pp_total_unique: the same pp
+  formula remains total and single-valued on the explicit six-class quotient.
+- s2_quotient_obstruction: at [0] the pp formula returns [1]=[a6],
+  while the inherited unary operation returns [a3], and these classes differ.
+
+The quotient is an explicit six-constructor representation with a canonical
+representative selector. Projection-respect theorems establish that this
+selector defines the induced operations for inputs in C. The projection
+maps excluded a4 to [0] only to make it a total Lean function; no quotient
+claim involving a4 is made.
+
+### Section 3 — naturality and the A2 obstruction
+
+S3A2 explicitly represents the five-element algebra
+{0,a,not-a,e,TOP}. Its Boolean order decision procedure, meet, join and
+Heyting implication are defined without Mathlib.
+
+- s3_heyting_adjunction verifies the adjunction on all 125 triples.
+- s3_sigma_involutive proves that swapping the two atoms is an involution.
+- s3_sigma_preserves_heyting_signature proves preservation of meet, join,
+  implication, bottom, full powerset element and fresh TOP.
+- uniquely_defined_operation_commutes proves the general naturality step:
+  any uniquely defined unary operation whose graph is preserved by a map
+  commutes with that map.
+- s3_naturality_contradiction and
+  s3_no_pp_operation_with_corollary_values show that the transported
+  Corollary 3.8 values g(a)=TOP and g(not-a)=e contradict naturality
+  under the atom-swap automorphism.
+
+### Formalization boundary
+
+D4 does not claim a Lean proof of the arbitrary-class conclusions that
+B(n) is an arithmetical variety, has CEP/AP, is a congruence-preserving
+Beth companion, or that V(A_n) has no simple Beth companion for every n≥3.
+The Section 3 result is the finite A2/naturality obstruction under the
+specific literature-derived values and pp-preservation premise. The
+published general dependencies remain those listed in
+implicit-operations-addendum.md (including Claim 3.21, Corollary 3.8,
+Theorem 3.9 and the cited results from the base paper). The generic Lean
+lemma isolates the logical inference but does not independently establish
+those external model-theoretic hypotheses.
+
+### Reproduction
+
+From lean/: lake clean && lake build. The default target compiles all Lean
+modules, including Section2, Section3, D4Examples and the root import.
+The build remains dependency-free; no Mathlib package is used.
