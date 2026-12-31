@@ -8,18 +8,31 @@ maps `sigma` and `tau`. The existing self-map naturality theorem is derived
 as a corollary.
 
 The Python regression suite passes (74 tests), but this environment does not
-provide `lake`/Lean 4.19.0. Therefore F1 is not marked PASS and has not been
-claimed as compiled proof evidence.
+provide a usable `lake`/Lean 4.19.0 build. Therefore F1 is not marked PASS
+and has not been claimed as compiled proof evidence.
 
-## F2–F5
+## F2 — STATIC-DRAFT (in progress)
 
-F2 now has a STATIC-DRAFT core in `lean/ArtMatEngine/GeneralPP.lean`:
-finite conjunctions of atomic predicates with existential assignments are
-preserved by a map that preserves every indexed atom. It is not marked PASS
-because Lean compilation is unavailable here. The full finitary-signature
-syntax, free-variable handling and equality closure remain to be added and
-proved.
+`lean/ArtMatEngine/GeneralPP.lean` now contains:
 
-F3–F5 remain open: general implicit-operation extension, faithful
-term equivalence/Beth-companion formalization, and the general amalgamation /
-CEP / no-simple-Beth-companion chain.
+- a finitary indexed relational signature through `arity : I → Nat`;
+- relational atoms and variable-equality atoms;
+- interpretation of atoms and finite conjunctions;
+- an explicit variable-reindexing operation on atoms;
+- an induction theorem preserving every finite conjunction under a
+  relation-preserving map;
+- the existential-assignment preservation theorem.
+
+The source is committed on `main` in commit
+`121b6b57996044b53cf914adca49ba4456fcdd08`. It remains STATIC-DRAFT:
+the local Lean bootstrap exhausted the 20 GB workspace during stage0
+(`No space left on device`), so no Lean compilation result is claimed.
+Free-variable/environment handling and the final F2 acceptance test remain
+open.
+
+## F3–F5
+
+F3–F5 remain untouched and open. No work has started on the general
+implicit-operation extension, faithful term-equivalence/Beth-companion
+formalization, or the general amalgamation / CEP / no-simple-Beth-companion
+chain.
