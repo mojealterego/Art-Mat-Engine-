@@ -31,10 +31,21 @@ python -m pip install -e .
 python -m ruff check src tests
 python -m ruff format --check src tests
 python -m compileall -q src tests
-python -m unittest discover -s tests -v
+python3 scripts/amtest -v
+python3 scripts/amtest --json build/test-report.json --junit-xml build/test-results.xml
 ```
 
-The exhaustive finite algorithms are intended for small carriers. C3 principal-filter congruence enumeration is exhaustive, but its subalgebra search considers every non-empty subset of B_n's carrier; the default 250,000-candidate guard therefore permits B_3 and B_4 and rejects larger searches unless explicitly raised. General congruence, amalgamation and Beth-companion theorems are not proved by these finite checks. The older generic partition and isomorphism enumerators also grow with Bell numbers and factorial carrier size.
+The repository includes `scripts/amtest`, a dependency-free test runner built on
+the standard-library `unittest` protocol. It provides recursive discovery,
+stable test IDs, timings, fail-fast mode and JSON/JUnit reports, so the suite
+does not depend on pytest being installed. The exhaustive finite algorithms are
+intended for small carriers. C3 principal-filter congruence enumeration is
+exhaustive, but its subalgebra search considers every non-empty subset of B_n's
+carrier; the default 250,000-candidate guard therefore permits B_3 and B_4 and
+rejects larger searches unless explicitly raised. General congruence,
+amalgamation and Beth-companion theorems are not proved by these finite checks.
+The older generic partition and isomorphism enumerators also grow with Bell
+numbers and factorial carrier size.
 
 The quotient-obstruction certificate and independent finite witness checks validate the concrete algebraic counterexample. The general preservation principle for existential-positive formulas is used as the mathematical inference in the paper, not claimed as an independently machine-proved theorem. The complete repository suite currently contains 71 tests. Track A5 compares 120 seeded generated A_n models against an independent bitmask oracle (1,680 operation pairs and 1,200 Heyting-adjunction triples) and exhaustively checks all ordered implication pairs for n=1..4. Track A6 cross-checks congruence sets against an independent restricted-growth-string partition generator and pairwise compatibility oracle, then validates every quotient projection against all operation tables. Track A7 exposes reusable public homomorphism, embedding and automorphism validators used by the C4 witness constructors. C5's executable contradiction is conditional on published general results from the addendum and the base paper; the Python certificate checks the finite witnesses and proof-dependency chain, not those external theorems themselves. The exact final commit and verification commands are recorded in ROADMAP.md.
 

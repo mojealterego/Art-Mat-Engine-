@@ -33,6 +33,11 @@ the repository's pinned Lean 4.19.0 toolchain. The pinned bootstrap reached
 of a pinned-toolchain build is made. The final F2 acceptance test with Lean
 4.19.0 remains open, so F2 stays STATIC-DRAFT and F3 remains blocked.
 
+The Python regression suite is independently executable through
+`scripts/amtest`, without pytest: 74 tests passed, with JSON and JUnit reports
+generated. This closes the missing Python test-runner capability; it does not
+change the Lean toolchain status.
+
 ## F3–F5
 
 F3–F5 remain untouched and open. No work has started on the general
