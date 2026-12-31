@@ -11,7 +11,7 @@ The Python regression suite passes (74 tests), but this environment does not
 provide a usable `lake`/Lean 4.19.0 build. Therefore F1 is not marked PASS
 and has not been claimed as compiled proof evidence.
 
-## F2 — STATIC-DRAFT (in progress)
+## F2 — STATIC-DRAFT (formal source complete; pinned-toolchain verification open)
 
 `lean/ArtMatEngine/GeneralPP.lean` now contains:
 
@@ -22,13 +22,16 @@ and has not been claimed as compiled proof evidence.
 - an induction theorem preserving every finite conjunction under a
   relation-preserving map;
 - the existential-assignment preservation theorem.
+- explicit separation of free variables from hidden existential witnesses via
+  `PPExistsHoldsAt`;
+- preservation of a formula at a mapped free-variable assignment.
 
-The source is committed on `main` in commit
-`121b6b57996044b53cf914adca49ba4456fcdd08`. It remains STATIC-DRAFT:
-the local Lean bootstrap exhausted the 20 GB workspace during stage0
-(`No space left on device`), so no Lean compilation result is claimed.
-Free-variable/environment handling and the final F2 acceptance test remain
-open.
+The source was validated by direct compilation with Lean 4.34.1:
+`COMPILE_OK`. This is evidence for the source/proof term, but not a PASS for
+the repository's pinned Lean 4.19.0 toolchain. The pinned bootstrap reached
+`8723/8727` objects and then failed with `No space left on device`; no claim
+of a pinned-toolchain build is made. The final F2 acceptance test with Lean
+4.19.0 remains open, so F2 stays STATIC-DRAFT and F3 remains blocked.
 
 ## F3–F5
 

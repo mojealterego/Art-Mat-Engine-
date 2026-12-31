@@ -51,9 +51,24 @@ def PPConjunctionHolds
         PPConjunctionHolds relation assignment rest
 
 /-- All variables of a finite pp conjunction are existentially quantified. -/
-def PPHolds {m I X : Type}
+def PPHolds {m : Nat} {I X : Type}
     (atom : I → PPAssignment m X → Prop) : Prop :=
   ∃ assignment, ∀ i, atom i assignment
+
+/-! A formula with explicit free and hidden variables.  Free variables are
+parameters supplied by the caller; hidden variables are existentially chosen
+for each such parameter assignment. -/
+def PPExistsHolds {free hidden : Nat} {X : Type}
+    (formula : (Fin free ⊕ Fin hidden → X) → Prop) : Prop :=
+  ∀ freeAssignment : Fin free → X,
+    ∃ hiddenAssignment : Fin hidden → X,
+      formula (Sum.elim freeAssignment hiddenAssignment)
+
+def PPExistsHoldsAt {free hidden : Nat} {X : Type}
+    (freeAssignment : Fin free → X)
+    (formula : (Fin free ⊕ Fin hidden → X) → Prop) : Prop :=
+  ∃ hiddenAssignment : Fin hidden → X,
+    formula (Sum.elim freeAssignment hiddenAssignment)
 
 theorem pp_atom_holds_preserved
     {I X Y : Type} {arity : I → Nat} {m : Nat}
@@ -67,8 +82,8 @@ theorem pp_atom_holds_preserved
     (atom : PPAtom X I arity m)
     (hAtom : PPAtomHolds relationX assignment atom) :
     PPAtomHolds relationY
-      (fun variable => map (assignment variable))
-      (PPAtom.map (fun variable => variable) atom) := by
+      (fun v => map (assignment v))
+      (PPAtom.map (fun v => v) atom) := by
   cases atom with
   | rel symbol args =>
       exact hRelation symbol
@@ -89,8 +104,8 @@ theorem pp_conjunction_holds_preserved
     (atoms : List (PPAtom X I arity m))
     (hAtoms : PPConjunctionHolds relationX assignment atoms) :
     PPConjunctionHolds relationY
-      (fun variable => map (assignment variable))
-      (atoms.map (PPAtom.map (fun variable => variable))) := by
+      (fun v => map (assignment v))
+      (atoms.map (PPAtom.map (fun v => v))) := by
   induction atoms with
   | nil =>
       trivial
@@ -102,16 +117,39 @@ theorem pp_conjunction_holds_preserved
 
 /-- Abstract preservation theorem for an existential finite conjunction. -/
 theorem pp_holds_preserved
-    {m I X Y : Type} (map : X → Y)
+    {m : Nat} {I X Y : Type} (map : X → Y)
     (atomX : I → PPAssignment m X → Prop)
     (atomY : I → PPAssignment m Y → Prop)
     (hAtom : ∀ i assignment, atomX i assignment →
-      atomY i (fun variable => map (assignment variable)))
+      atomY i (fun v => map (assignment v)))
     (hSource : PPHolds atomX) :
     PPHolds atomY := by
   obtain ⟨assignment, hAssignment⟩ := hSource
-  refine ⟨fun variable => map (assignment variable), ?_⟩
+  refine ⟨fun v => map (assignment v), ?_⟩
   intro i
   exact hAtom i assignment (hAssignment i)
+
+/-- Preservation also holds with explicit free-variable parameters and
+existential witnesses for the hidden variables. -/
+theorem pp_exists_holds_preserved
+    {free hidden : Nat} {X Y : Type} (map : X → Y)
+    (formulaX : (Fin free ⊕ Fin hidden → X) → Prop)
+    (formulaY : (Fin free ⊕ Fin hidden → Y) → Prop)
+    (freeAssignment : Fin free → X)
+    (hFormula : ∀ assignment, formulaX assignment →
+      formulaY (fun v => map (assignment v)))
+    (hSource : PPExistsHoldsAt freeAssignment formulaX) :
+    PPExistsHoldsAt (fun v => map (freeAssignment v)) formulaY := by
+  obtain ⟨hiddenAssignment, hFormulaX⟩ := hSource
+  refine ⟨fun v => map (hiddenAssignment v), ?_⟩
+  have hMapped :=
+    hFormula (Sum.elim freeAssignment hiddenAssignment) hFormulaX
+  have hEq :
+      (fun v => map (Sum.elim freeAssignment hiddenAssignment v)) =
+        Sum.elim (fun v => map (freeAssignment v))
+          (fun v => map (hiddenAssignment v)) :=
+    funext (fun v => by cases v <;> rfl)
+  rw [← hEq]
+  exact hMapped
 
 end ArtMatEngine
