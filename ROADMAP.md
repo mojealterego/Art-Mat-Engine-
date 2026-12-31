@@ -40,6 +40,14 @@
 - [x] E2. Add source-version and locator evidence for each registry entry.
 - [x] E3. Generate a reproducible proof-coverage report separating finite checks, logical inference and unproved published results.
 
+## Track F — independent general-theorem formalization
+
+- [ ] F1. Prove the source-independent graph-uniqueness/naturality rule for arbitrary types and two graph-transporting maps. (STATIC-DRAFT: Lean unavailable in this environment.)
+- [ ] F2. Formalize preservation of existential-positive/pp formulas under homomorphisms for arbitrary finitary signatures.
+- [ ] F3. Formalize the general implicit-operation preservation and extension lemmas needed by the Beth-companion argument.
+- [ ] F4. Formalize the Beth-companion/faithful-term-equivalence theorem with all hypotheses explicit.
+- [ ] F5. Formalize the general amalgamation, CEP and no-simple-Beth-companion conclusions and close the independent proof audit.
+
 ## Verification record — 27 December 2026
 
 The full repository was checked out from GitHub commit `e061c7ec7590158f865664971fa1da121de7a0fd` in an isolated Python 3.11 execution environment. After repository-wide Ruff repairs, the exact checkout passed:
