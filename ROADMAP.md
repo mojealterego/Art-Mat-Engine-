@@ -43,7 +43,7 @@
 ## Track F — independent general-theorem formalization
 
 - [ ] F1. Prove the source-independent graph-uniqueness/naturality rule for arbitrary types and two graph-transporting maps. (STATIC-DRAFT: Lean unavailable in this environment.)
-- [ ] F2. Formalize preservation of existential-positive/pp formulas under homomorphisms for arbitrary finitary signatures.
+- [ ] F2. Formalize preservation of existential-positive/pp formulas under homomorphisms for arbitrary finitary signatures. (STATIC-DRAFT core added; Lean compilation pending.)
 - [ ] F3. Formalize the general implicit-operation preservation and extension lemmas needed by the Beth-companion argument.
 - [ ] F4. Formalize the Beth-companion/faithful-term-equivalence theorem with all hypotheses explicit.
 - [ ] F5. Formalize the general amalgamation, CEP and no-simple-Beth-companion conclusions and close the independent proof audit.

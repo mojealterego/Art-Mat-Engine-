@@ -13,6 +13,13 @@ claimed as compiled proof evidence.
 
 ## F2–F5
 
-Still open: general pp preservation, implicit-operation extension, faithful
+F2 now has a STATIC-DRAFT core in `lean/ArtMatEngine/GeneralPP.lean`:
+finite conjunctions of atomic predicates with existential assignments are
+preserved by a map that preserves every indexed atom. It is not marked PASS
+because Lean compilation is unavailable here. The full finitary-signature
+syntax, free-variable handling and equality closure remain to be added and
+proved.
+
+F3–F5 remain open: general implicit-operation extension, faithful
 term equivalence/Beth-companion formalization, and the general amalgamation /
 CEP / no-simple-Beth-companion chain.
