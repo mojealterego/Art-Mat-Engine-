@@ -34,9 +34,16 @@ of a pinned-toolchain build is made. The final F2 acceptance test with Lean
 4.19.0 remains open, so F2 stays STATIC-DRAFT and F3 remains blocked.
 
 The Python regression suite is independently executable through
-`scripts/amtest`, without pytest: 74 tests passed, with JSON and JUnit reports
+`scripts/amtest`, without pytest: 75 tests passed, with JSON and JUnit reports
 generated. This closes the missing Python test-runner capability; it does not
 change the Lean toolchain status.
+
+Because the pinned Lean bootstrap is still unavailable, an independent
+autorski semantic kernel was added as `scripts/f2check`. It checks the source
+contract and exhaustively validates 36,456 atom/conjunction cases plus 12,956
+existential-witness cases on two-element finite models. The kernel returns
+`PASS-SIM`; it is intentionally not called a Lean compiler. The complete
+repository regression now reports 75/75 tests passed.
 
 ## F3–F5
 
