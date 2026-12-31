@@ -34,6 +34,12 @@
 - [x] D4. Port the Section 2 counterexample and the feasible Section 3 metatheorems; general model-theoretic results remain explicit literature dependencies.
 - [x] D5. Pin compiler/toolchain versions and run proofs offline with a checked-in dependency manifest and network-isolated verification script.
 
+## Track E — proof provenance and literature boundary
+
+- [x] E1. Create a machine-validated registry of every literature dependency used by the conditional C5 proof.
+- [x] E2. Add source-version and locator evidence for each registry entry.
+- [x] E3. Generate a reproducible proof-coverage report separating finite checks, logical inference and unproved published results.
+
 ## Verification record — 27 December 2026
 
 The full repository was checked out from GitHub commit `e061c7ec7590158f865664971fa1da121de7a0fd` in an isolated Python 3.11 execution environment. After repository-wide Ruff repairs, the exact checkout passed:

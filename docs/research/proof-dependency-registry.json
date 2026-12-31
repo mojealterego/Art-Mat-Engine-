@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "proof_area": "C5 no-simple-Beth-companion contradiction",
+  "base_source": {"title":"The Theory of Implicit Operations","version":"arXiv:2512.14326v3","date":"2025-12-16","url":"https://moraschini.github.io/files/submitted/2025-%20The%20theory%20of%20implicit%20operations.pdf"},
+  "addendum_source": {"title":"An Addendum to The Theory of Implicit Operations","version":"repository-supplied source","date":null,"url":null},
+  "soundness_boundary": "The repository checks finite witnesses and logical inference; listed published results remain literature dependencies.",
+  "dependencies": [
+    {"id":"ADDENDUM-CLAIM-3.21","kind":"paper_theorem","status":"literature_dependency","source":"An Addendum to The Theory of Implicit Operations, Claim 3.21","locator":"pp. 21-22"},
+    {"id":"ADDENDUM-COROLLARY-3.8","kind":"paper_theorem","status":"literature_dependency","source":"An Addendum to The Theory of Implicit Operations, Corollary 3.8","locator":"equations (27), (30), pp. 21-22"},
+    {"id":"ADDENDUM-THEOREM-3.9","kind":"paper_theorem","status":"literature_dependency","source":"An Addendum to The Theory of Implicit Operations, Theorem 3.9","locator":"Section 3"},
+    {"id":"BASE-THEOREM-11.7","kind":"paper_theorem","status":"literature_dependency","source":"The Theory of Implicit Operations, Theorem 11.7","locator":"printed p. 82"},
+    {"id":"BASE-PROPOSITION-10.22-II","kind":"paper_theorem","status":"literature_dependency","source":"The Theory of Implicit Operations, Proposition 10.22(ii)","locator":"printed pp. 68-69"},
+    {"id":"BASE-DEFINITION-3.5-I","kind":"paper_definition","status":"literature_dependency","source":"The Theory of Implicit Operations, Definition 3.5(i)","locator":"Section 3"}
+  ]
+}

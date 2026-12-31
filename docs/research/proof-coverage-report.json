@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "proof_area": "C5 no-simple-Beth-companion contradiction",
+  "coverage": {
+    "finite_checked": ["atom-generated five-element subalgebra", "A2 reduct isomorphism", "transported atom-swap automorphism", "naturality values 1 and e", "nontrivial inequality"],
+    "logical_inference": ["automorphism preservation forces equal translated values", "1 != e yields contradiction"],
+    "literature_dependency": ["ADDENDUM-CLAIM-3.21", "ADDENDUM-COROLLARY-3.8", "ADDENDUM-THEOREM-3.9", "BASE-THEOREM-11.7", "BASE-PROPOSITION-10.22-II", "BASE-DEFINITION-3.5-I"]
+  },
+  "not_claimed": ["general Beth companion theorem", "general amalgamation/closure theorems", "Lean formalization of the published dependency chain"],
+  "generated_from": ["src/artmat/simple_beth_companion.py", "docs/research/proof-dependency-registry.json"]
+}
