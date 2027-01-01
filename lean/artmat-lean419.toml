@@ -1,0 +1,16 @@
+schema_version = 1
+name = "Art-Mat Lean 4.19.0 Compatible"
+version = "4.19.0-artmat-f2.1"
+upstream_contract = "leanprover/lean4:v4.19.0"
+profile = "F2-PP-semantics"
+mode = "independent-compatible-profile"
+proof_status = "PASS-SIM"
+
+[capabilities]
+source_contract = true
+finite_relational_kernel = true
+equality_atoms = true
+finite_conjunctions = true
+free_variables = true
+existential_witnesses = true
+full_lean_language = false

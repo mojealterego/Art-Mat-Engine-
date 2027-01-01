@@ -53,6 +53,11 @@ equality atoms, short conjunctions, free-variable assignments and mapped
 existential witnesses. Its result is `PASS-SIM`, not a claim that the pinned
 Lean compiler was replaced.
 
+`scripts/artmat-lean` provides the versioned **Art-Mat Lean 4.19.0 Compatible**
+profile. It adds a deterministic driver, toolchain manifest, source SHA-256 and
+machine-readable F2 proof receipt. This is the project's own F2-compatible
+formal profile, not a claim of implementing the entire Lean language.
+
 The quotient-obstruction certificate and independent finite witness checks validate the concrete algebraic counterexample. The general preservation principle for existential-positive formulas is used as the mathematical inference in the paper, not claimed as an independently machine-proved theorem. The complete repository suite currently contains 71 tests. Track A5 compares 120 seeded generated A_n models against an independent bitmask oracle (1,680 operation pairs and 1,200 Heyting-adjunction triples) and exhaustively checks all ordered implication pairs for n=1..4. Track A6 cross-checks congruence sets against an independent restricted-growth-string partition generator and pairwise compatibility oracle, then validates every quotient projection against all operation tables. Track A7 exposes reusable public homomorphism, embedding and automorphism validators used by the C4 witness constructors. C5's executable contradiction is conditional on published general results from the addendum and the base paper; the Python certificate checks the finite witnesses and proof-dependency chain, not those external theorems themselves. The exact final commit and verification commands are recorded in ROADMAP.md.
 
 ## Mathematical convention

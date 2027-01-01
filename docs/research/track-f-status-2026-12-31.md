@@ -7,7 +7,7 @@ transport theorem for arbitrary `X`, relation `R`, operation `g`, and two
 maps `sigma` and `tau`. The existing self-map naturality theorem is derived
 as a corollary.
 
-The Python regression suite passes (74 tests), but this environment does not
+The Python regression suite passes (76 tests), but this environment does not
 provide a usable `lake`/Lean 4.19.0 build. Therefore F1 is not marked PASS
 and has not been claimed as compiled proof evidence.
 
@@ -34,7 +34,7 @@ of a pinned-toolchain build is made. The final F2 acceptance test with Lean
 4.19.0 remains open, so F2 stays STATIC-DRAFT and F3 remains blocked.
 
 The Python regression suite is independently executable through
-`scripts/amtest`, without pytest: 75 tests passed, with JSON and JUnit reports
+`scripts/amtest`, without pytest: 76 tests passed, with JSON and JUnit reports
 generated. This closes the missing Python test-runner capability; it does not
 change the Lean toolchain status.
 
@@ -43,7 +43,16 @@ autorski semantic kernel was added as `scripts/f2check`. It checks the source
 contract and exhaustively validates 36,456 atom/conjunction cases plus 12,956
 existential-witness cases on two-element finite models. The kernel returns
 `PASS-SIM`; it is intentionally not called a Lean compiler. The complete
-repository regression now reports 75/75 tests passed.
+repository regression now reports 76/76 tests passed.
+
+The repository now also contains the versioned `Art-Mat Lean 4.19.0
+Compatible` profile (`scripts/artmat-lean` and
+`lean/artmat-lean419.toml`). It emits a deterministic F2 proof receipt with a
+SHA-256 source fingerprint and the upstream contract
+`leanprover/lean4:v4.19.0`. This is the project's own F2-compatible formal
+profile, not a full implementation of the Lean language. Its receipt is
+`PASS-SIM`; the overall F2 status remains `STATIC-DRAFT` until the pinned Lean
+compiler itself passes.
 
 ## F3–F5
 
